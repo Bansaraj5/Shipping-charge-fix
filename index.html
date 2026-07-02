@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="GitHub Pages ready Meesho sticker, frame and shipping helper tool." />
+<title>Shipment Sticker Pro — GitHub Ready Frame & Sticker Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#140f20;--bg2:#0f0b1a;--card:#211836;--card2:#2a1f45;
+    --line:#352a54;--line2:#473863;--violet:#8b5cf6;--violet-br:#a78bfa;--violet-dim:#6d4ed6;
+    --txt:#ece9f6;--txt-dim:#9890b6;--save:#34d399;--save-bg:rgba(52,211,153,.12);
+    --alert:#fbbf24;--alert-bg:rgba(251,191,36,.12);
+    --glow:0 0 0 1px rgba(139,92,246,.25),0 12px 40px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#241a3d 0%,var(--bg) 45%,var(--bg2) 100%);
+    color:var(--txt);font-family:'Inter',system-ui,sans-serif;line-height:1.5;min-height:100vh;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:680px;margin:0 auto;padding:22px 16px 70px;}
+  .head{display:flex;align-items:center;gap:11px;}
+  .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--violet),#c4b5fd);display:grid;place-items:center;box-shadow:0 6px 18px rgba(139,92,246,.45);}
+  .logo svg{width:20px;height:20px;}
+  .head h1{font-family:'Bricolage Grotesque';font-weight:800;font-size:22px;margin:0;letter-spacing:-.02em;}
+  .head .sub{font-size:12px;color:var(--txt-dim);margin-top:1px;}
+  .lede{color:var(--txt-dim);font-size:13.5px;margin:14px 2px 18px;}
+  .lede b{color:var(--txt);}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:var(--glow);}
+  .ctitle{display:flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque';font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--violet-br);margin:0 0 14px;}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--violet);box-shadow:0 0 10px var(--violet);}
+
+  .drop{border:1.5px dashed var(--line2);border-radius:14px;padding:24px 18px;text-align:center;cursor:pointer;transition:.15s;background:var(--bg2);}
+  .drop:hover{border-color:var(--violet);background:rgba(139,92,246,.07);}
+  .drop .ic{font-size:28px;}
+  .drop p{margin:7px 0 0;font-size:13px;color:var(--txt-dim);}
+  .drop b{color:var(--violet-br);}
+  .orig{display:none;align-items:center;gap:13px;margin-top:14px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px;}
+  .orig img{width:54px;height:54px;border-radius:9px;object-fit:cover;border:1px solid var(--line2);}
+  .orig .om{font-size:12px;color:var(--txt-dim);font-family:'Space Mono';}
+  .orig .om b{color:var(--txt);}
+
+  /* colour wheel */
+  .picker{display:flex;gap:16px;flex-wrap:wrap;}
+  .wheelcol{flex:none;}
+  #wheel{width:180px;height:180px;touch-action:none;cursor:crosshair;border-radius:50%;background:var(--bg2);}
+  .pickside{flex:1;min-width:180px;display:flex;flex-direction:column;}
+  .curr{display:flex;align-items:center;gap:11px;}
+  .currsw{width:46px;height:46px;border-radius:11px;border:1px solid rgba(255,255,255,.25);flex:none;}
+  .currhex{font-family:'Space Mono';font-size:15px;}
+  .currhex small{display:block;font-size:11px;color:var(--txt-dim);}
+  .ilabel{display:flex;justify-content:space-between;font-size:12px;color:var(--txt-dim);margin:16px 0 6px;}
+  input[type=range]{width:100%;accent-color:var(--violet);}
+  .addcolbtn{margin-top:14px;background:var(--violet);color:#fff;border:none;border-radius:11px;padding:11px;font-family:'Inter';font-weight:600;font-size:14px;cursor:pointer;}
+  .addcolbtn:hover{background:#7c4ddb;}
+
+  .chipsrow{margin-top:16px;}
+  .chipsrow>label{font-size:12.5px;color:var(--txt-dim);display:block;margin-bottom:8px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:46px;}
+  .chip{position:relative;width:46px;height:46px;border-radius:11px;border:1px solid var(--line2);}
+  .chip .rm{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border:none;border-radius:50%;background:#3a2f55;color:#fff;font-size:12px;line-height:1;cursor:pointer;display:grid;place-items:center;border:1px solid var(--line2);}
+  .chip .rm:hover{background:#6d2b3b;}
+  .chip-empty{font-size:12px;color:var(--txt-dim);}
+  .qstrip{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+  .qsw{width:23px;height:23px;border-radius:6px;border:1px solid rgba(255,255,255,.2);cursor:pointer;padding:0;}
+  .qsw:hover{transform:scale(1.12);}
+
+  .field{margin-top:18px;}
+  .field>label{font-size:12.5px;color:var(--txt-dim);display:block;margin-bottom:8px;}
+  .thickrow{display:flex;align-items:center;gap:12px;}
+  .numbox{display:flex;align-items:center;gap:4px;background:var(--bg2);border:1px solid var(--line2);border-radius:9px;padding:4px 8px;}
+  .numbox input{width:46px;background:none;border:none;color:var(--txt);font-family:'Space Mono';font-size:14px;text-align:right;}
+  .numbox span{font-family:'Space Mono';font-size:12px;color:var(--txt-dim);}
+  .pxhint{font-family:'Space Mono';font-size:11px;color:var(--txt-dim);margin-top:6px;}
+  .seg{display:flex;gap:5px;background:var(--bg2);border:1px solid var(--line);padding:4px;border-radius:12px;}
+  .seg button{flex:1;border:none;background:transparent;color:var(--txt-dim);font-family:'Inter';font-weight:600;font-size:13.5px;padding:9px 4px;border-radius:8px;cursor:pointer;transition:.15s;}
+  .seg button.on{background:var(--violet);color:#fff;box-shadow:0 4px 12px rgba(139,92,246,.4);}
+
+  .prevwrap{margin-top:18px;display:flex;gap:14px;align-items:center;}
+  .prevbox{width:130px;height:130px;flex:none;border-radius:12px;overflow:hidden;border:1px solid var(--line2);background:var(--bg2);display:grid;place-items:center;}
+  .prevbox img{width:100%;height:100%;object-fit:contain;}
+  .prevbox .ph{font-size:11.5px;color:var(--txt-dim);text-align:center;padding:0 8px;}
+  .prevside{flex:1;}
+  .add{width:100%;background:linear-gradient(135deg,var(--violet),var(--violet-dim));color:#fff;border:none;border-radius:12px;padding:13px;font-family:'Bricolage Grotesque';font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 8px 24px rgba(139,92,246,.4);}
+  .add:hover{filter:brightness(1.08);}
+  .add:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;}
+
+  #out{display:none;}
+  .outbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;}
+  .dall{background:var(--bg2);border:1px solid var(--line2);color:var(--violet-br);font-weight:600;font-size:13px;border-radius:10px;padding:9px 15px;cursor:pointer;}
+  .dall:hover{border-color:var(--violet);}
+  .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media(min-width:560px){.vgrid{grid-template-columns:1fr 1fr 1fr;}}
+  .vcard{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px;transition:.15s;}
+  .vcard:hover{border-color:var(--violet);}
+  .vthumb{width:100%;aspect-ratio:1;border-radius:9px;overflow:hidden;display:grid;place-items:center;margin-bottom:9px;border:1px solid var(--line2);}
+  .vthumb img{width:100%;height:100%;object-fit:contain;}
+  .vname{font-family:'Bricolage Grotesque';font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:6px;}
+  .swatch{width:14px;height:14px;border-radius:4px;border:1px solid rgba(255,255,255,.25);flex:none;}
+  .vmeta{font-family:'Space Mono';font-size:10.5px;color:var(--txt-dim);margin-top:4px;}
+  .vshow{margin-top:8px;}
+  .vshow input{background:var(--card2);border:1px solid var(--line2);border-radius:8px;color:var(--txt);font-family:'Space Mono';font-size:12px;padding:6px 8px;width:100%;text-align:center;}
+  .vshow input::placeholder{color:#5b5377;}
+  .rowbtn{display:flex;gap:6px;margin-top:8px;}
+  .vdl{flex:1;text-align:center;background:var(--violet);color:#fff;text-decoration:none;font-size:12px;font-weight:600;border-radius:9px;padding:8px;}
+  .vdl:hover{background:#7c4ddb;}
+  .vrm{background:var(--bg2);border:1px solid var(--line2);color:var(--txt-dim);border-radius:9px;padding:8px 10px;font-size:12px;cursor:pointer;}
+  .best{outline:2px solid var(--save);}
+  .besttag{display:none;font-size:10px;color:#06281c;background:var(--save);border-radius:6px;padding:1px 6px;font-weight:700;margin-left:auto;}
+  .emptyg{grid-column:1/-1;text-align:center;color:var(--txt-dim);font-size:13px;padding:14px 0;}
+  .calcbtn{margin-top:12px;width:100%;background:var(--save-bg);border:1px solid rgba(52,211,153,.35);color:var(--save);font-weight:700;font-size:13.5px;border-radius:10px;padding:11px;cursor:pointer;}
+  .winner{display:none;margin-top:13px;background:var(--save-bg);border:1px solid rgba(52,211,153,.35);border-radius:12px;padding:13px 15px;font-size:13.5px;}
+  .winner b{color:var(--save);font-family:'Space Mono';}
+  .note{font-size:11.5px;color:var(--txt-dim);margin-top:12px;line-height:1.6;background:var(--alert-bg);border:1px solid rgba(251,191,36,.25);border-radius:10px;padding:10px 12px;}
+  .note b{color:var(--alert);}
+  .wk-note{font-size:12.5px;color:var(--txt-dim);margin:-4px 0 14px;}
+  .wk-note b{color:var(--txt);}
+  .wk-grid{display:grid;gap:12px;}
+  .wk-grid .full{grid-column:1/-1;}
+  .wk label{font-size:12.5px;color:var(--txt-dim);display:block;margin-bottom:6px;}
+  .wk input[type=number]{width:100%;background:var(--bg2);border:1.5px solid var(--line);border-radius:10px;color:var(--txt);font-size:15px;padding:10px 11px;font-family:'Inter';}
+  .wk input[type=number]:focus{outline:none;border-color:var(--violet);}
+  .wk .dims{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+  .wk-big{font-family:'Space Mono';font-weight:700;font-size:30px;line-height:1;}
+  .wk-gauge{display:flex;gap:5px;margin:14px 0 0;}
+  .wk-slab{flex:1;border-radius:9px;background:var(--bg2);border:1.5px solid var(--line);padding:8px 4px;text-align:center;}
+  .wk-slab.active{border-color:var(--violet);background:rgba(139,92,246,.16);box-shadow:0 0 14px rgba(139,92,246,.25);}
+  .wk-slab .r{font-family:'Space Mono';font-weight:700;font-size:12px;}
+  .wk-slab .p{font-family:'Space Mono';font-size:10px;color:var(--txt-dim);margin-top:2px;}
+  .wk-tip{display:flex;gap:11px;border-radius:12px;padding:13px 14px;margin-top:12px;background:var(--save-bg);border:1px solid rgba(52,211,153,.3);}
+  .wk-tip.flat{background:rgba(139,92,246,.12);border-color:var(--line2);}
+  .wk-tip .tt{font-family:'Bricolage Grotesque';font-weight:700;font-size:14.5px;margin:0 0 2px;}
+  .wk-tip .td{font-size:13px;color:var(--txt-dim);margin:0;}
+  .wk-tip .amt{color:var(--save);font-family:'Space Mono';font-weight:700;}
+  .stage-wrap{display:flex;justify-content:center;}
+  .stage{position:relative;width:100%;max-width:340px;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--line2);background:var(--bg2);touch-action:none;}
+  .stage .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--txt-dim);text-align:center;padding:0 12px;}
+  .stage-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;}
+  .layer{position:absolute;inset:0;}
+  .stk{position:absolute;cursor:grab;user-select:none;touch-action:none;display:grid;place-items:center;}
+  .stk.sel{outline:2px dashed var(--violet-br);outline-offset:3px;border-radius:6px;}
+  .stk-emoji{line-height:1;}
+  .stk-badge{font-family:'Bricolage Grotesque';font-weight:800;text-transform:uppercase;white-space:nowrap;border-radius:999px;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.25);}
+  .selctrl{margin-top:14px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;}
+  .selrow{display:flex;align-items:center;gap:12px;margin-bottom:9px;}
+  .selrow label{font-size:12.5px;color:var(--txt-dim);width:62px;flex:none;}
+  .selrow input[type=range]{flex:1;accent-color:var(--violet);}
+  .stkdel{background:rgba(225,80,110,.15);border:1px solid rgba(225,80,110,.4);color:#f49ab0;border-radius:9px;padding:8px 12px;font-size:12.5px;cursor:pointer;width:100%;font-weight:600;}
+  .mini-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+  .mini-actions button,.quickbar button{background:var(--card2);border:1px solid var(--line2);color:var(--txt);border-radius:9px;padding:8px 10px;font-size:12px;font-weight:700;cursor:pointer}
+  .mini-actions button:hover,.quickbar button:hover{border-color:var(--violet-br);filter:brightness(1.08)}
+  .quickbar{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+  .quickbar .wide{grid-column:span 2;background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.45);color:#b8f7dc}
+  @media(max-width:480px){.quickbar{grid-template-columns:1fr}.quickbar .wide{grid-column:span 1}.mini-actions{grid-template-columns:1fr 1fr}}
+  .tabs{display:flex;gap:8px;margin:16px 0 12px;}
+  .tab{flex:1;background:var(--bg2);border:1px solid var(--line);color:var(--txt-dim);border-radius:11px;padding:10px;font-family:'Inter';font-weight:600;font-size:13.5px;cursor:pointer;}
+  .tab.on{background:var(--violet);color:#fff;border-color:var(--violet);}
+  .palette{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;max-height:230px;overflow-y:auto;padding:6px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;}
+  .pal-emoji{aspect-ratio:1;display:grid;place-items:center;font-size:22px;background:var(--card2);border-radius:9px;cursor:pointer;border:1px solid transparent;}
+  .pal-emoji:hover{border-color:var(--violet);}
+  .pal-badge{grid-column:span 3;display:grid;place-items:center;padding:10px 6px;border-radius:9px;cursor:pointer;font-family:'Bricolage Grotesque';font-weight:800;font-size:11.5px;text-transform:uppercase;text-align:center;border:1px solid transparent;}
+  .pal-badge:hover{filter:brightness(1.1);}
+  .pal-badge-img{grid-column:span 3;display:grid;place-items:center;padding:6px;border-radius:9px;cursor:pointer;background:var(--card2);border:1px solid transparent;}
+  .pal-badge-img:hover{border-color:var(--violet);}
+  .pal-badge-img img{max-width:100%;max-height:54px;}
+  .pal-shape{aspect-ratio:1;display:grid;place-items:center;background:var(--card2);border-radius:9px;cursor:pointer;border:1px solid transparent;padding:6px;}
+  .pal-shape:hover{border-color:var(--violet);}
+  .pal-shape img{max-width:100%;max-height:100%;}
+  .swatches{display:flex;flex-wrap:wrap;gap:6px;flex:1;}
+  .sw{width:24px;height:24px;border-radius:6px;border:1px solid rgba(255,255,255,.25);cursor:pointer;padding:0;}
+  .sw.orig{display:grid;place-items:center;font-size:13px;color:var(--txt-dim);background:var(--bg2);}
+  .foot{font-size:11px;color:#6a6189;text-align:center;margin-top:24px;line-height:1.6;}
+
+/* ---- GitHub ready advanced sticker upgrade ---- */
+.protools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.protools button,.protools label{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line2);color:var(--txt);border-radius:10px;padding:9px 10px;font-size:12px;font-weight:700;cursor:pointer;text-align:center}
+.protools button:hover,.protools label:hover{border-color:var(--violet-br)}
+.searchrow{display:grid;grid-template-columns:1fr 105px;gap:8px;margin:10px 0}
+.searchrow input,.selctrl input[type=text],.selctrl select,.custom-grid input,.custom-grid select{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:9px;color:var(--txt);padding:8px 10px;font-size:12.5px;outline:none}
+.searchrow button{border:1px solid var(--line2);background:var(--card2);color:var(--txt);border-radius:9px;font-size:12px;font-weight:800;cursor:pointer}
+.custom-grid{grid-column:1/-1;display:grid;gap:10px;padding:14px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:14px}
+.custom-grid .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.custom-grid .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.custom-grid label{font-size:11px;color:var(--txt-dim);font-weight:700}
+.custom-grid .make{padding:11px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--violet),#ec4899);color:#fff;font-weight:900;cursor:pointer}
+.badge-count{font-size:11px;color:var(--txt-dim);margin:-2px 0 8px}
+@media(max-width:650px){.protools,.searchrow,.custom-grid .two,.custom-grid .three{grid-template-columns:1fr}.tabs{overflow:auto;display:flex}.tab{white-space:nowrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21V12h6v9"/></svg></div>
+    <div>
+      <h1>Shipment Analyser <span style="font-size:11px;color:var(--violet-br);font-family:'Space Mono'">PRO</span></h1>
+      <div class="sub">Colour wheel · intensity · custom border</div>
+    </div>
+  </div>
+  <p class="lede">Colour wheel se <b>koi bhi colour</b> chuno, intensity <b>halka/gehra</b> slider se set karo, "Add" dabao — gradient border mein jud jayega (10 tak). Neeche ready colours ki strip se bhi jaldi add kar sakte ho. Border ki motai aur direction bhi apni. Phir har frame panel par test karke sabse sasta rakho.</p>
+
+  <!-- ASLI LEVER: WEIGHT + BOX -->
+  <div class="card wk">
+    <div class="ctitle"><span class="dot"></span> Asli lever · Weight + Box optimizer</div>
+    <p class="wk-note">Shipping sabse zyada <b>chargeable weight</b> (dead vs volumetric, jo zyada ho) se badalta hai — image se kam. Box/weight ghatake exact bachat dekho.</p>
+    <div class="wk-grid">
+      <div class="full"><label>Actual weight (gram)</label><input id="wkDead" type="number" inputmode="numeric" value="320"></div>
+      <div class="full"><label>Box — L × B × H (cm)</label><div class="dims"><input id="wkL" type="number" inputmode="decimal" value="30"><input id="wkB" type="number" inputmode="decimal" value="22"><input id="wkH" type="number" inputmode="decimal" value="8"></div></div>
+      <div class="full"><label>Delivery zone</label><div class="seg" id="wkZone"><button data-z="0.85">Local</button><button data-z="1" class="on">Zonal</button><button data-z="1.25">National</button></div></div>
+    </div>
+    <div class="wk-res" id="wkRes" style="margin-top:16px"></div>
+    <details style="margin-top:12px"><summary style="cursor:pointer;font-size:12.5px;color:var(--violet-br);font-weight:600">⚙ Slab rates edit (panel ke hisaab se)</summary><div id="wkRates"></div></details>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="card">
+    <div class="ctitle"><span class="dot"></span> Step 1 · Product image</div>
+    <label class="drop" id="drop" for="file">
+      <div class="ic">📸</div><p><b>Image chunein</b> ya drop karein</p>
+    </label>
+    <input id="file" type="file" accept="image/*" hidden>
+    <div class="orig" id="orig"><img id="origimg" alt=""><div class="om" id="origmeta"></div></div>
+
+    <!-- Preview frame controls -->
+    <div id="previewControls" style="display:none;margin-top:16px">
+      <div class="field">
+        <label>Preview frame ko rotate karo</label>
+        <div class="thickrow">
+          <input id="frameRot" type="range" min="0" max="360" value="0" step="1" style="flex:1">
+          <div class="numbox">
+            <input id="frameRotNum" type="number" value="0" min="0" max="360" step="1">
+            <span>°</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Preview frame ke colours (gradient) — max 5</label>
+        <div class="picker" style="gap:12px">
+          <div class="wheelcol">
+            <canvas id="prevWheel" width="140" height="140"></canvas>
+          </div>
+          <div class="pickside" style="min-width:140px">
+            <div class="curr">
+              <div class="currsw" id="prevCurrsw"></div>
+              <div class="currhex"><span id="prevCurrhex">#FFFFFF</span><small>colour</small></div>
+            </div>
+            <div class="ilabel"><span>← Gehra</span><span>Halka →</span></div>
+            <input id="prevInten" type="range" min="28" max="94" value="80" step="1">
+            <button class="addcolbtn" id="prevAddcol">＋ Add</button>
+          </div>
+        </div>
+      <div class="chipsrow" style="margin-top:12px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <label style="margin:0;flex:0">Preview colours:</label>
+          <button style="background:linear-gradient(90deg,#ff0000,#ff7f00,#ffff00,#00ff00,#0000ff,#4b0082,#9400d3);border:none;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600;font-size:12px" id="rainbowBtn">🌈 Rainbow</button>
+        </div>
+        <div class="chips" id="prevChips"></div>
+      </div>
+      </div>
+
+      <div class="field">
+        <label>Frame preview</label>
+        <div style="margin-top:8px">
+          <canvas id="prevCanvas" width="200" height="200" style="width:200px;height:200px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="card">
+    <div class="ctitle"><span class="dot"></span> Step 2 · Colour wheel</div>
+    <div class="picker">
+      <div class="wheelcol">
+        <canvas id="wheel" width="180" height="180"></canvas>
+      </div>
+      <div class="pickside">
+        <div class="curr">
+          <div class="currsw" id="currsw"></div>
+          <div class="currhex"><span id="currhex">#000000</span><small>chuna hua colour</small></div>
+        </div>
+        <div class="ilabel"><span>← Gehra (deep)</span><span>Halka (light) →</span></div>
+        <input id="inten" type="range" min="28" max="94" value="80" step="1">
+        <button class="addcolbtn" id="addcol">＋ Is colour ko add karo</button>
+        
+        <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">
+          <div class="ilabel"><span>Frame ko ghoomao</span><span id="frameRotDisplay">0°</span></div>
+          <input id="frameRotMain" type="range" min="0" max="360" value="0" step="1" style="width:100%">
+        </div>
+      </div>
+    </div>
+
+    <div class="chipsrow">
+      <label>Gradient colours (border) — × se hatao · max 10</label>
+      <button style="background:linear-gradient(90deg,#ff0000,#ff7f00,#ffff00,#00ff00,#0000ff,#4b0082,#9400d3);border:none;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600;font-size:12px;margin-bottom:8px" id="rainbowMain">🌈 Rainbow</button>
+      <div class="chips" id="chips"></div>
+      <div class="qstrip" id="qstrip"></div>
+    </div>
+
+    <div class="field">
+      <label>Border motai</label>
+      <div class="thickrow">
+        <input id="thick" type="range" min="1" max="20" value="3" step="0.5">
+        <div class="numbox"><input id="thicknum" type="number" min="1" max="20" value="3" step="0.5"><span>%</span></div>
+      </div>
+      <div class="pxhint" id="pxhint">= 32 px</div>
+    </div>
+
+    <div class="field">
+      <label>Gradient direction & style</label>
+      <div class="seg" id="dir">
+        <button data-d="diag" class="on">↘ Diagonal</button>
+        <button data-d="horiz">→ Side</button>
+        <button data-d="vert">↓ Up-down</button>
+      </div>
+      <div class="seg" id="style" style="margin-top:8px">
+        <button data-s="solid" class="on">🎨 Solid</button>
+        <button data-s="gradient">⟳ Gradient</button>
+        <button data-s="glass">🔮 Glass</button>
+        <button data-s="glow">✨ Glow</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Photo fit — border seedha photo ko chhuye ya poora photo dikhe</label>
+      <div class="seg" id="fit">
+        <button data-f="fill" class="on">Fill (white gap nahi)</button>
+        <button data-f="fit">Fit (poora photo)</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- STEP 2b: PREVIEW + STICKERS -->
+  <div class="card" id="stagecard">
+    <div class="ctitle"><span class="dot"></span> Step 2b · Preview · Stickers & Emoji</div>
+    <div class="stage-wrap">
+      <div class="stage" id="stage">
+        <div class="ph" id="ph">Pehle image upload karo</div>
+        <img class="stage-bg" id="stageBg" alt="" style="display:none">
+        <div class="layer" id="layer"></div>
+      </div>
+    </div>
+
+    <div class="selctrl" id="selctrl" style="display:none">
+      <div class="selrow"><label>Text edit</label><input id="stkTextEdit" type="text" placeholder="Selected badge text"></div>
+      <div class="selrow"><label>Shape</label><select id="stkShapeEdit"><option value="pill">Pill</option><option value="ribbon">Ribbon</option><option value="seal">Seal</option><option value="burst">Burst</option></select></div>
+      <div class="selrow"><label>Size</label><input id="stkSize" type="range" min="3" max="80" value="13" step="1"></div>
+      <div class="selrow"><label>Ghoomao</label><input id="stkRot" type="range" min="-180" max="180" value="0" step="1"></div>
+      <div class="selrow"><label>Opacity</label><input id="stkOpacity" type="range" min="20" max="100" value="100" step="1"></div>
+      <div class="selrow"><label>Colour</label><div class="swatches" id="stkColors"></div></div>
+      <div class="mini-actions">
+        <button id="stkDup" type="button">📄 Duplicate</button>
+        <button id="stkFront" type="button">⬆ Front</button>
+        <button id="stkBack" type="button">⬇ Back</button>
+        <button id="stkShadow" type="button">☁ Shadow</button>
+      </div>
+      <button class="stkdel" id="stkDel" style="margin-top:10px">🗑 Selected sticker hatao</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab on" data-t="offer">🏷️ Offers</button>
+      <button class="tab" data-t="hindi">🇮🇳 Hindi</button>
+      <button class="tab" data-t="sewing">🧵 Sewing</button>
+      <button class="tab" data-t="trust">✅ Trust</button>
+      <button class="tab" data-t="emoji">😊 Emoji</button>
+      <button class="tab" data-t="shape">⭐ Shapes</button>
+      <button class="tab" data-t="meesho">📦 Meesho</button>
+      <button class="tab" data-t="custom">✏️ Custom Text</button>
+    </div>
+    <div class="searchrow"><input id="stickerSearch" placeholder="Sticker search karo: sale, Hindi, sewing, delivery..."><button type="button" onclick="clearStickerSearch()">Clear</button></div>
+    <div class="badge-count" id="badgeCount"></div>
+    <div class="palette" id="palette"></div>
+
+    <div class="quickbar">
+      <button type="button" onclick="addStickerPack('offer')">🔥 Offer sticker pack</button>
+      <button type="button" onclick="addStickerPack('trust')">✅ Trust sticker pack</button>
+      <button type="button" onclick="addStickerPack('sewing')">🧵 Sewing pack</button>
+      <button type="button" onclick="addStickerPack('premium')">👑 Premium pack</button>
+      <button type="button" onclick="addStickerPack('corner')">📌 Corner pack</button>
+      <button type="button" onclick="resetStickers()">🧹 Clear stickers</button>
+      <button class="wide" type="button" onclick="downloadCurrentPreview()">⬇ Current preview download</button>
+    </div>
+
+    <div class="protools">
+      <button type="button" onclick="saveProject()">💾 Project save</button>
+      <button type="button" onclick="loadProject()">📂 Load saved</button>
+      <button type="button" onclick="exportProject()">⬇ JSON export</button>
+      <label>⬆ JSON import<input id="projectImport" type="file" accept="application/json" style="display:none"></label>
+    </div>
+
+    <button class="add" id="add" disabled style="margin-top:14px">➕ Is frame (stickers ke saath) ko list mein daalo</button>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="card" id="out">
+    <div class="outbar">
+      <div class="ctitle" style="margin:0"><span class="dot"></span> Step 3 · Aapke frames</div>
+      <button class="dall" id="dall">⬇ Download all</button>
+    </div>
+    <div class="vgrid" id="vgrid"><div class="emptyg">Abhi koi frame nahi.</div></div>
+    <button class="calcbtn" id="calc">🏆 Lowest shipping dhoondo</button>
+    <div class="winner" id="winner"></div>
+    <div class="note"><b>Test:</b> Panel → Front Image → CHANGE → frame upload → "Shipping" ka ₹ card mein likho → har frame repeat → Lowest dhoondo. Tool live rate khud nahi padhta. Gehre/mote border reject ho sakte — patle light colour safe.</div>
+  </div>
+
+  <p class="foot">Free helper · Meesho ka official tool nahi · sab kuch aapke browser mein.</p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let srcImg=null;
+const S=1080, PAD=0.06, Q=0.85;
+let colours=["#F8C4D6","#BBD7F7"];
+let dir="diag", style="solid", n=0, made=[], fitMode="fill";
+
+/* ---- colour helpers ---- */
+function hsl2rgb(h,s,l){l/=100;const a=s*Math.min(l,1-l);
+  const f=k0=>{const k=(k0+h/30)%12;return l-a*Math.max(Math.min(k-3,9-k,1),-1);};
+  return [f(0)*255,f(8)*255,f(4)*255];}
+function hsl2hex(h,s,l){const[r,g,b]=hsl2rgb(h,s,l);
+  const t=x=>Math.round(x).toString(16).padStart(2,"0");return `#${t(r)}${t(g)}${t(b)}`;}
+
+/* ---- wheel ---- */
+const wheel=$("wheel"), wx=wheel.getContext("2d");
+const R=85, CX=90, CY=90;
+let sel={h:330,s:0.45};
+function lightness(){return parseFloat($("inten").value);}
+function drawWheel(){
+  const img=wx.createImageData(180,180), d=img.data, L=lightness();
+  for(let y=0;y<180;y++)for(let x=0;x<180;x++){
+    const dx=x-CX,dy=y-CY,dist=Math.hypot(dx,dy),idx=(y*180+x)*4;
+    if(dist<=R){const h=(Math.atan2(dy,dx)*180/Math.PI+360)%360,s=Math.min(1,dist/R);
+      const[r,g,b]=hsl2rgb(h,s,L);d[idx]=r;d[idx+1]=g;d[idx+2]=b;d[idx+3]=255;}
+    else d[idx+3]=0;
+  }
+  wx.putImageData(img,0,0);
+  const mx=CX+Math.cos(sel.h*Math.PI/180)*sel.s*R, my=CY+Math.sin(sel.h*Math.PI/180)*sel.s*R;
+  wx.beginPath();wx.arc(mx,my,7,0,Math.PI*2);wx.lineWidth=2.5;wx.strokeStyle="#fff";wx.stroke();
+  wx.beginPath();wx.arc(mx,my,7.5,0,Math.PI*2);wx.lineWidth=1;wx.strokeStyle="rgba(0,0,0,.45)";wx.stroke();
+}
+function currHex(){return hsl2hex(sel.h,sel.s,lightness());}
+function updCurr(){const hex=currHex();$("currsw").style.background=hex;$("currhex").textContent=hex;}
+function wheelPos(e){
+  const r=wheel.getBoundingClientRect(),sx=180/r.width,sy=180/r.height;
+  const px=((e.touches?e.touches[0].clientX:e.clientX)-r.left)*sx;
+  const py=((e.touches?e.touches[0].clientY:e.clientY)-r.top)*sy;
+  let dx=px-CX,dy=py-CY,dist=Math.hypot(dx,dy);
+  sel={h:(Math.atan2(dy,dx)*180/Math.PI+360)%360, s:Math.min(1,dist/R)};
+  drawWheel();updCurr();
+}
+let drag=false;
+wheel.addEventListener("pointerdown",e=>{drag=true;wheel.setPointerCapture(e.pointerId);wheelPos(e);});
+wheel.addEventListener("pointermove",e=>{if(drag)wheelPos(e);});
+wheel.addEventListener("pointerup",()=>drag=false);
+$("inten").addEventListener("input",()=>{drawWheel();updCurr();});
+drawWheel();updCurr();
+
+/* ---- frame rotation + preview frame ---- */
+let frameRot=0, prevColours=[], prevSel={h:0,s:0.45};
+function showPreviewControls(){
+  if(!srcImg)return;
+  $("previewControls").style.display="block";
+  drawPrevWheel();updPrevCurr();
+  renderPrevPreview();
+}
+function drawPrevWheel(){
+  const prevWheel=$("prevWheel"), ctx=prevWheel.getContext("2d");
+  const img=ctx.createImageData(140,140), d=img.data, L=parseFloat($("prevInten").value);
+  for(let y=0;y<140;y++)for(let x=0;x<140;x++){
+    const dx=x-70,dy=y-70,dist=Math.hypot(dx,dy),idx=(y*140+x)*4;
+    if(dist<=65){const h=(Math.atan2(dy,dx)*180/Math.PI+360)%360,s=Math.min(1,dist/65);
+      const[r,g,b]=hsl2rgb(h,s,L);d[idx]=r;d[idx+1]=g;d[idx+2]=b;d[idx+3]=255;}
+    else d[idx+3]=0;
+  }
+  ctx.putImageData(img,0,0);
+  const mx=70+Math.cos(prevSel.h*Math.PI/180)*prevSel.s*65, my=70+Math.sin(prevSel.h*Math.PI/180)*prevSel.s*65;
+  ctx.beginPath();ctx.arc(mx,my,6,0,Math.PI*2);ctx.lineWidth=2;ctx.strokeStyle="#fff";ctx.stroke();
+}
+function currPrevHex(){return hsl2hex(prevSel.h,prevSel.s,parseFloat($("prevInten").value));}
+function updPrevCurr(){const hex=currPrevHex();$("prevCurrsw").style.background=hex;$("prevCurrhex").textContent=hex;}
+function prevWheelPos(e){
+  const wheel=$("prevWheel"), r=wheel.getBoundingClientRect(),sx=140/r.width,sy=140/r.height;
+  const px=((e.touches?e.touches[0].clientX:e.clientX)-r.left)*sx;
+  const py=((e.touches?e.touches[0].clientY:e.clientY)-r.top)*sy;
+  let dx=px-70,dy=py-70,dist=Math.hypot(dx,dy);
+  prevSel={h:(Math.atan2(dy,dx)*180/Math.PI+360)%360, s:Math.min(1,dist/65)};
+  drawPrevWheel();updPrevCurr();
+}
+let prevDrag=false;
+const prevWheel=$("prevWheel");
+prevWheel.addEventListener("pointerdown",e=>{prevDrag=true;prevWheel.setPointerCapture(e.pointerId);prevWheelPos(e);});
+prevWheel.addEventListener("pointermove",e=>{if(prevDrag)prevWheelPos(e);});
+prevWheel.addEventListener("pointerup",()=>prevDrag=false);
+$("prevInten").addEventListener("input",()=>{drawPrevWheel();updPrevCurr();renderPrevPreview();});
+$("prevAddcol").addEventListener("click",()=>{
+  if(prevColours.length>=5)return;
+  prevColours.push(currPrevHex());renderPrevChips();renderPrevPreview();
+});
+function renderPrevChips(){
+  const chips=$("prevChips");chips.innerHTML="";
+  if(!prevColours.length){chips.innerHTML='<span class="chip-empty">Koi colour nahi</span>';return;}
+  prevColours.forEach((c,i)=>{
+    const ch=document.createElement("div");ch.className="chip";ch.style.background=c;
+    ch.innerHTML=`<button class="rm" onclick="prevColours.splice(${i},1);renderPrevChips();renderPrevPreview()">×</button>`;
+    chips.appendChild(ch);
+  });
+}
+function renderPrevPreview(){
+  if(!srcImg)return;
+  const cv=$("prevCanvas"), ctx=cv.getContext("2d"), W=200, S=200;
+  // Frame (rotated) with colors
+  const use=prevColours.length?prevColours:["#FFFFFF"];
+  ctx.save();ctx.translate(W/2,S/2);ctx.rotate(frameRot*Math.PI/180);
+  const g=ctx.createLinearGradient(-W/2,-S/2,W/2,S/2);
+  use.forEach((col,i)=>g.addColorStop(use.length===1?0:i/(use.length-1),col));
+  ctx.fillStyle=g;ctx.fillRect(-W/2,-S/2,W,S);
+  ctx.restore();
+  // Photo (fixed, in center)
+  const b=12, iw=W-2*b, ih=S-2*b;
+  ctx.fillStyle="#FFFFFF";ctx.fillRect(b,b,iw,ih);
+  const r=Math.min(iw/srcImg.width, ih/srcImg.height);
+  ctx.drawImage(srcImg,b+(iw-srcImg.width*r)/2,b+(ih-srcImg.height*r)/2,srcImg.width*r,srcImg.height*r);
+}
+$("frameRot").addEventListener("input",e=>{frameRot=parseFloat(e.target.value);$("frameRotNum").value=frameRot;renderPrevPreview();});
+$("frameRotNum").addEventListener("input",e=>{frameRot=Math.max(0,Math.min(360,parseFloat(e.target.value)));$("frameRot").value=frameRot;renderPrevPreview();});
+
+/* ---- frame rotation from Step 2 ---- */
+$("frameRotMain").addEventListener("input",e=>{
+  frameRot=parseFloat(e.target.value);
+  $("frameRot").value=frameRot;
+  $("frameRotNum").value=frameRot;
+  $("frameRotDisplay").textContent=Math.round(frameRot)+"°";
+  renderPrevPreview();updatePreview();
+});
+
+/* ---- chips ---- */
+function renderChips(){
+  const box=$("chips");box.innerHTML="";
+  if(!colours.length){box.innerHTML='<span class="chip-empty">Koi colour nahi — wheel se add karo.</span>';return;}
+  colours.forEach((c,i)=>{
+    const chip=document.createElement("div");chip.className="chip";chip.style.background=c;
+    chip.innerHTML=`<button class="rm" data-i="${i}" title="hatao">×</button>`;
+    box.appendChild(chip);
+  });
+  box.querySelectorAll(".rm").forEach(b=>b.addEventListener("click",e=>{
+    colours.splice(+e.currentTarget.dataset.i,1);renderChips();updatePreview();
+  }));
+}
+const QCOLS=["#EF4444","#F97316","#F59E0B","#FACC15","#84CC16","#22C55E","#10B981","#06B6D4","#3B82F6","#6366F1","#8B5CF6","#A855F7","#EC4899","#F43F5E","#F472B6","#14B8A6","#000000","#FFFFFF","#9CA3AF","#7C2D12"];
+function buildQStrip(){const box=$("qstrip");if(!box)return;box.innerHTML="";QCOLS.forEach(c=>{const b=document.createElement("button");b.className="qsw";b.style.background=c;b.title=c;b.onclick=()=>{if(colours.length<10){colours.push(c);renderChips();updatePreview();}};box.appendChild(b);});}
+renderChips();buildQStrip();
+$("addcol").addEventListener("click",()=>{
+  if(colours.length>=10){return;}
+  colours.push(currHex());renderChips();updatePreview();
+});
+
+/* ---- rainbow colours ---- */
+const RAINBOW=["#FF0000","#FF7F00","#FFFF00","#00FF00","#0000FF","#4B0082","#9400D3"];
+const RAINBOW_PASTEL=["#FFB3BA","#FFDFBA","#FFFFBA","#BAFFC9","#BAE1FF","#E0BBE4","#F0BBE4"];
+function addRainbow(palette){
+  colours=[];
+  palette.forEach(c=>{if(colours.length<10)colours.push(c);});
+  renderChips();updatePreview();
+}
+function addRainbowPrev(palette){
+  prevColours=[];
+  palette.forEach(c=>{if(prevColours.length<5)prevColours.push(c);});
+  renderPrevChips();renderPrevPreview();
+}
+$("rainbowMain").addEventListener("click",()=>addRainbow(RAINBOW));
+$("rainbowBtn").addEventListener("click",()=>addRainbowPrev(RAINBOW_PASTEL));
+
+/* ---- upload ---- */
+$("file").addEventListener("change",e=>{if(e.target.files[0])loadSrc(e.target.files[0]);});
+["dragover","drop"].forEach(ev=>$("drop").addEventListener(ev,e=>{e.preventDefault();
+  if(ev==="drop"&&e.dataTransfer.files[0])loadSrc(e.dataTransfer.files[0]);}));
+function loadSrc(file){
+  const fr=new FileReader();
+  fr.onload=ev=>{const img=new Image();img.onload=()=>{
+    srcImg=img;$("origimg").src=ev.target.result;
+    $("origmeta").innerHTML=`Original<br><b>${img.width}×${img.height}</b> px · ${Math.round(file.size/1024)} KB`;
+    $("orig").style.display="flex";$("add").disabled=false;updatePreview();showPreviewControls();
+  };img.src=ev.target.result;};
+  fr.readAsDataURL(file);
+}
+
+/* ---- thickness ---- */
+const thick=$("thick"),thicknum=$("thicknum");
+function setThick(v){v=Math.min(20,Math.max(1,v||1));thick.value=v;thicknum.value=v;$("pxhint").textContent=`= ${Math.round(S*v/100)} px`;updatePreview();}
+thick.addEventListener("input",()=>setThick(parseFloat(thick.value)));
+thicknum.addEventListener("input",()=>setThick(parseFloat(thicknum.value)));
+setThick(3);
+
+/* ---- direction ---- */
+$("dir").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+  $("dir").querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");dir=b.dataset.d;updatePreview();
+}));
+
+/* ---- style ---- */
+$("style").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+  $("style").querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");style=b.dataset.s;updatePreview();
+}));
+$("fit").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+  $("fit").querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");fitMode=b.dataset.f;updatePreview();
+}));
+
+/* ---- frame render ---- */
+function swatchCSS(cols){return !cols.length?"#fff":cols.length===1?cols[0]:`linear-gradient(135deg, ${cols.join(", ")})`;}
+function buildFrameCanvas(cols, thickPct, direction, borderStyle="solid", rotation=0){
+  // If rotating, use larger canvas to prevent corners from cutting
+  const rotRad=rotation*Math.PI/180;
+  const needsPadding=rotation!==0;
+  const paddingFactor=needsPadding?Math.abs(Math.cos(rotRad))+Math.abs(Math.sin(rotRad)):1;
+  const canvasSize=Math.ceil(S*paddingFactor);
+  
+  const c=document.createElement("canvas");c.width=canvasSize;c.height=canvasSize;
+  const ctx=c.getContext("2d");ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+  
+  // Translate to center for rotation
+  if(rotation!==0){
+    ctx.translate(canvasSize/2, canvasSize/2);
+    ctx.rotate(rotRad);
+    ctx.translate(-S/2, -S/2);
+  }else{
+    ctx.translate((canvasSize-S)/2, (canvasSize-S)/2);
+  }
+  
+  const use=cols.length?cols:["#FFFFFF"];
+  
+  // Border fill — style ke hisaab se
+  if(borderStyle==="glass"){
+    ctx.fillStyle="rgba(255,255,255,0.15)";
+    ctx.fillRect(0,0,S,S);
+    const g=ctx.createLinearGradient(0,0,S,S);
+    g.addColorStop(0,"rgba(255,255,255,0.12)");
+    g.addColorStop(1,"rgba(200,200,220,0.08)");
+    ctx.fillStyle=g;
+    ctx.fillRect(0,0,S,S);
+  }else if(borderStyle==="glow"){
+    let g; if(direction==="horiz")g=ctx.createLinearGradient(0,0,S,0);
+    else if(direction==="vert")g=ctx.createLinearGradient(0,0,0,S);else g=ctx.createLinearGradient(0,0,S,S);
+    use.forEach((col,i)=>{const br=brighten(col,0.4);g.addColorStop(use.length===1?0:i/(use.length-1),br);});
+    ctx.fillStyle=g;
+    ctx.fillRect(0,0,S,S);
+  }else if(borderStyle==="gradient"){
+    let g; if(direction==="horiz")g=ctx.createLinearGradient(0,0,S,0);
+    else if(direction==="vert")g=ctx.createLinearGradient(0,0,0,S);else g=ctx.createLinearGradient(0,0,S,S);
+    use.forEach((col,i)=>g.addColorStop(use.length===1?0:i/(use.length-1),col));
+    ctx.fillStyle=g;
+    ctx.fillRect(0,0,S,S);
+  }else{
+    ctx.fillStyle=use[0];
+    ctx.fillRect(0,0,S,S);
+  }
+  
+  const b=Math.round(S*thickPct/100), iw=S-2*b, ih=S-2*b;
+  if(fitMode==="fit"){
+    ctx.fillStyle="#FFFFFF";ctx.fillRect(b,b,iw,ih);
+    const m=Math.round(Math.min(iw,ih)*PAD);
+    const aw=iw-2*m,ah=ih-2*m,r=Math.min(aw/srcImg.width,ah/srcImg.height);
+    const dw=srcImg.width*r,dh=srcImg.height*r;
+    ctx.drawImage(srcImg,b+(iw-dw)/2,b+(ih-dh)/2,dw,dh);
+  }else{
+    const r=Math.max(iw/srcImg.width, ih/srcImg.height);
+    const dw=srcImg.width*r,dh=srcImg.height*r;
+    ctx.save();ctx.beginPath();ctx.rect(b,b,iw,ih);ctx.clip();
+    ctx.drawImage(srcImg,b+(iw-dw)/2,b+(ih-dh)/2,dw,dh);
+    ctx.restore();
+  }
+  
+  // Crop back to original size if rotated
+  if(rotation!==0){
+    const croppedCanvas=document.createElement("canvas");
+    croppedCanvas.width=S;croppedCanvas.height=S;
+    const croppedCtx=croppedCanvas.getContext("2d");
+    croppedCtx.drawImage(c,(canvasSize-S)/2,(canvasSize-S)/2,S,S,0,0,S,S);
+    return croppedCanvas;
+  }
+  
+  return c;
+}
+function brighten(hex,a){const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);const m=c=>Math.round(c+a*(255-c));return"#"+[m(r),m(g),m(b)].map(v=>v.toString(16).padStart(2,"0")).join("");}
+function renderFrame(cols,thickPct,direction){return buildFrameCanvas(cols,thickPct,direction,style,frameRot).toDataURL("image/jpeg",Q);}
+function updatePreview(){if(!srcImg)return;const ph=$("ph");if(ph)ph.style.display="none";const bg=$("stageBg");bg.style.display="block";bg.src=renderFrame(colours,parseFloat(thick.value),dir);}
+
+/* ---- add frame ---- */
+function addCard(name,cols,url){
+  if($("vgrid").querySelector(".emptyg"))$("vgrid").innerHTML="";
+  const id="f"+(n++);made.push({n:name,id,url});
+  const card=document.createElement("div");card.className="vcard";card.dataset.v=id;
+  card.innerHTML=`<div class="vthumb"><img src="${url}"></div>
+    <div class="vname"><span class="swatch" style="background:${swatchCSS(cols)}"></span>${name}<span class="besttag">LOW</span></div>
+    <div class="vmeta">${S}×${S} · ${cols.length} colour</div>
+    <div class="vshow"><input type="number" inputmode="numeric" placeholder="₹ shipping" data-ship="${id}"></div>
+    <div class="rowbtn"><a class="vdl" href="${url}" download="meesho-${id}.jpg">⬇</a><button class="vrm" data-rm="${id}">🗑</button></div>`;
+  $("vgrid").appendChild(card);
+  card.querySelector("[data-rm]").addEventListener("click",()=>{made=made.filter(m=>m.id!==id);card.remove();
+    if(!made.length)$("vgrid").innerHTML='<div class="emptyg">Abhi koi frame nahi.</div>';});
+  $("out").style.display="block";
+}
+/* ---- stickers: offers + emoji ---- */
+const EMOJIS=["😀","😁","😂","🤣","😊","😍","🥰","😘","😎","🤩","🥳","😋","😜","🤗","🙂","😉","😏","🤤","😯","😱","👍","👌","🙏","👏","🙌","🤝","💪","✌️","🤙","👋","🤞","🫶","💝","❤️","🧡","💛","💚","💙","💜","🖤","🤍","💖","💗","💓","💞","💕","❣️","🔥","💯","⭐","🌟","✨","💫","⚡","💥","🎉","🎊","🎁","🛍️","🛒","💰","💵","💸","🤑","🏷️","🔖","📦","🚚","✅","☑️","❗","❓","‼️","🆕","🆒","🆓","🔝","👑","🏆","🥇","🎯","🌈","☀️","🌸","🌺","🌼","🌻","🏵️","💐","🌹","👗","👚","👕","👖","👜","👛","👠","👟","🧥","🧦","🧣","🧤","👒","🎀","💍","💎","⌚","🕶️","🧵","🧶","✂️","📌","📍","♻️","➡️","⬅️","⬆️","⬇️","🔺","🔻","🟢","🟡","🔴","🟣","🟠","🎈","🪔","🧿","📣","📢","🏪","💳","🪙","🧾","💌","💟","♥️","💲","🚀","🌙","🍀","🏅","🎗️","🥈","🥉","🫧","🪄","🎇","🎆","🕯️","🎄","🪅","🍬","🍭","🧸","👓","💄","💅","👝","🎒","🥿","🩴","👡","🧢"];
+const BADGES=[
+  {t:"SALE",shape:"burst",colors:["#FB7185","#E11D48"],fg:"#fff",lines:["SALE"]},
+  {t:"MEGA SALE",shape:"burst",colors:["#F43F5E","#BE123C"],fg:"#fff",lines:["MEGA","SALE"]},
+  {t:"BIG SALE",shape:"burst",colors:["#FB923C","#DC2626"],fg:"#fff",lines:["BIG","SALE"]},
+  {t:"BUMPER SALE",shape:"burst",colors:["#F87171","#991B1B"],fg:"#fff",lines:["BUMPER","SALE"]},
+  {t:"FLAT 50% OFF",shape:"burst",colors:["#F472B6","#DB2777"],fg:"#fff",lines:["FLAT","50% OFF"]},
+  {t:"50% OFF",shape:"burst",colors:["#FB7185","#E11D48"],fg:"#fff",lines:["50%","OFF"]},
+  {t:"60% OFF",shape:"burst",colors:["#E879F9","#C026D3"],fg:"#fff",lines:["60%","OFF"]},
+  {t:"70% OFF",shape:"burst",colors:["#C084FC","#9333EA"],fg:"#fff",lines:["70%","OFF"]},
+  {t:"40% OFF",shape:"burst",colors:["#A78BFA","#7C3AED"],fg:"#fff",lines:["40%","OFF"]},
+  {t:"30% OFF",shape:"burst",colors:["#818CF8","#6D28D9"],fg:"#fff",lines:["30%","OFF"]},
+  {t:"20% OFF",shape:"burst",colors:["#60A5FA","#4F46E5"],fg:"#fff",lines:["20%","OFF"]},
+  {t:"OFFER",shape:"burst",colors:["#FBBF24","#D97706"],fg:"#3a2400",lines:["OFFER"]},
+  {t:"HOT DEAL",shape:"burst",colors:["#FB923C","#EA580C"],fg:"#fff",lines:["HOT","DEAL"]},
+  {t:"DISCOUNT",shape:"burst",colors:["#FB7185","#E11D48"],fg:"#fff",lines:["DISCOUNT"]},
+  {t:"BEST PRICE",shape:"seal",colors:["#34D399","#16A34A"],fg:"#fff",lines:["BEST","PRICE"]},
+  {t:"LOWEST PRICE",shape:"seal",colors:["#4ADE80","#15803D"],fg:"#fff",lines:["LOWEST","PRICE"]},
+  {t:"SPECIAL PRICE",shape:"seal",colors:["#2DD4BF","#059669"],fg:"#fff",lines:["SPECIAL","PRICE"]},
+  {t:"BEST DEAL",shape:"seal",colors:["#5EEAD4","#0D9488"],fg:"#053b34",lines:["BEST","DEAL"]},
+  {t:"TOP RATED",shape:"seal",colors:["#FCD34D","#CA8A04"],fg:"#3a2a00",lines:["TOP","RATED"]},
+  {t:"BESTSELLER",shape:"seal",colors:["#FBBF24","#B45309"],fg:"#fff",lines:["BEST","SELLER"]},
+  {t:"NEW",shape:"seal",colors:["#60A5FA","#2563EB"],fg:"#fff",lines:["NEW"]},
+  {t:"NEW ARRIVAL",shape:"seal",colors:["#38BDF8","#1D4ED8"],fg:"#fff",lines:["NEW","ARRIVAL"]},
+  {t:"TRENDING",shape:"seal",colors:["#F472B6","#DB2777"],fg:"#fff",lines:["TRENDING"]},
+  {t:"PREMIUM",shape:"seal",colors:["#A78BFA","#6D28D9"],fg:"#fff",lines:["PREMIUM"]},
+  {t:"FREE SHIPPING",shape:"ribbon",colors:["#34D399","#16A34A"],fg:"#fff",lines:["FREE SHIPPING"]},
+  {t:"FREE DELIVERY",shape:"ribbon",colors:["#4ADE80","#15803D"],fg:"#fff",lines:["FREE DELIVERY"]},
+  {t:"COD AVAILABLE",shape:"ribbon",colors:["#818CF8","#4338CA"],fg:"#fff",lines:["COD AVAILABLE"]},
+  {t:"LIMITED OFFER",shape:"ribbon",colors:["#F87171","#B91C1C"],fg:"#fff",lines:["LIMITED OFFER"]},
+  {t:"LIMITED STOCK",shape:"ribbon",colors:["#FB7185","#9F1239"],fg:"#fff",lines:["LIMITED STOCK"]},
+  {t:"FESTIVE OFFER",shape:"ribbon",colors:["#FBBF24","#DC2626"],fg:"#fff",lines:["FESTIVE OFFER"]},
+  {t:"COMBO OFFER",shape:"ribbon",colors:["#C084FC","#7C3AED"],fg:"#fff",lines:["COMBO OFFER"]},
+  {t:"OFFER PRICE",shape:"ribbon",colors:["#FB923C","#EA580C"],fg:"#fff",lines:["OFFER PRICE"]},
+  {t:"SUPER OFFER",shape:"ribbon",colors:["#FBBF24","#D97706"],fg:"#3a2400",lines:["SUPER OFFER"]},
+  {t:"BUY 1 GET 1",shape:"pill",colors:["#F472B6","#DB2777"],fg:"#fff",lines:["BUY 1 GET 1"]},
+  {t:"B1G1 FREE",shape:"pill",colors:["#F9A8D4","#BE185D"],fg:"#fff",lines:["B1G1 FREE"]},
+  {t:"₹99 ONLY",shape:"pill",colors:["#4B5563","#111827"],fg:"#fff",lines:["₹99 ONLY"]},
+  {t:"₹199 ONLY",shape:"pill",colors:["#4B5563","#111827"],fg:"#fff",lines:["₹199 ONLY"]},
+  {t:"DEAL",shape:"pill",colors:["#22D3EE","#0891B2"],fg:"#053640",lines:["DEAL"]},
+  {t:"ONLY TODAY",shape:"ribbon",colors:["#F87171","#B91C1C"],fg:"#fff",lines:["ONLY TODAY"]},
+  {t:"GRAB NOW",shape:"burst",colors:["#FB923C","#EA580C"],fg:"#fff",lines:["GRAB","NOW"]},
+  {t:"SAVE BIG",shape:"burst",colors:["#4ADE80","#15803D"],fg:"#fff",lines:["SAVE","BIG"]},
+  {t:"DHAMAKA",shape:"burst",colors:["#FBBF24","#DC2626"],fg:"#fff",lines:["DHAMAKA"]},
+  {t:"CLEARANCE",shape:"ribbon",colors:["#F472B6","#BE185D"],fg:"#fff",lines:["CLEARANCE"]},
+  {t:"WHOLESALE",shape:"ribbon",colors:["#22D3EE","#0891B2"],fg:"#053640",lines:["WHOLESALE"]},
+  {t:"100% ORIGINAL",shape:"seal",colors:["#34D399","#15803D"],fg:"#fff",lines:["100%","ORIGINAL"]},
+  {t:"GUARANTEED",shape:"seal",colors:["#60A5FA","#1D4ED8"],fg:"#fff",lines:["GUARAN-","TEED"]},
+  {t:"WARRANTY",shape:"seal",colors:["#A78BFA","#6D28D9"],fg:"#fff",lines:["WARRANTY"]},
+  {t:"₹49 ONLY",shape:"pill",colors:["#4B5563","#111827"],fg:"#fff",lines:["₹49 ONLY"]},
+  {t:"₹149 ONLY",shape:"pill",colors:["#4B5563","#111827"],fg:"#fff",lines:["₹149 ONLY"]},
+  {t:"₹299 ONLY",shape:"pill",colors:["#4B5563","#111827"],fg:"#fff",lines:["₹299 ONLY"]}
+];
+/* fancy badge canvas drawing */
+function fitFont(ctx,lines,maxW,maxH){
+  for(let fs=Math.floor(maxH);fs>6;fs-=2){
+    ctx.font=`800 ${fs}px "Bricolage Grotesque","Inter",sans-serif`;
+    let ok=lines.length*fs*1.06<=maxH;
+    for(const l of lines)if(ctx.measureText(l).width>maxW)ok=false;
+    if(ok)return fs;
+  }
+  return 8;
+}
+function drawLines(ctx,lines,cx,cy,fs,fg){
+  ctx.fillStyle=fg;ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.font=`800 ${fs}px "Bricolage Grotesque","Inter",sans-serif`;
+  const lh=fs*1.06,start=cy-(lines.length*lh)/2+lh/2;
+  lines.forEach((l,i)=>ctx.fillText(l,cx,start+i*lh));
+}
+function badgeBurst(ctx,N,b){
+  const cx=N/2,cy=N/2,rO=N*0.47,rI=N*0.37,pts=15;
+  const g=ctx.createLinearGradient(0,0,0,N);g.addColorStop(0,b.colors[0]);g.addColorStop(1,b.colors[1]||b.colors[0]);
+  ctx.beginPath();
+  for(let i=0;i<pts*2;i++){const a=Math.PI*i/pts-Math.PI/2,r=i%2?rI:rO,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+  ctx.closePath();ctx.lineJoin="round";ctx.lineWidth=N*0.045;ctx.strokeStyle="#fff";ctx.stroke();ctx.fillStyle=g;ctx.fill();
+  ctx.beginPath();ctx.arc(cx,cy,rI*0.9,0,Math.PI*2);ctx.lineWidth=N*0.014;ctx.strokeStyle="rgba(255,255,255,.5)";ctx.stroke();
+  drawLines(ctx,b.lines,cx,cy,fitFont(ctx,b.lines,rI*1.5,rI*1.25),b.fg);
+}
+function badgeSeal(ctx,N,b){
+  const cx=N/2,cy=N/2,R=N*0.45;
+  const g=ctx.createLinearGradient(0,0,0,N);g.addColorStop(0,b.colors[0]);g.addColorStop(1,b.colors[1]||b.colors[0]);
+  ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.lineWidth=N*0.045;ctx.strokeStyle="#fff";ctx.stroke();ctx.fillStyle=g;ctx.fill();
+  ctx.save();ctx.beginPath();ctx.arc(cx,cy,R*0.8,0,Math.PI*2);ctx.setLineDash([N*0.022,N*0.022]);ctx.lineWidth=N*0.018;ctx.strokeStyle="rgba(255,255,255,.75)";ctx.stroke();ctx.restore();
+  drawLines(ctx,b.lines,cx,cy,fitFont(ctx,b.lines,R*1.4,R*1.2),b.fg);
+}
+function badgeRibbon(ctx,W,H,b){
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,b.colors[0]);g.addColorStop(1,b.colors[1]||b.colors[0]);
+  const notch=H*0.26,pad=H*0.12,x0=pad,x1=W-pad,yT=pad,yB=H-pad,mid=(yT+yB)/2;
+  ctx.beginPath();ctx.moveTo(x0,yT);ctx.lineTo(x1,yT);ctx.lineTo(x1-notch,mid);ctx.lineTo(x1,yB);ctx.lineTo(x0,yB);ctx.lineTo(x0+notch,mid);ctx.closePath();
+  ctx.lineJoin="round";ctx.lineWidth=H*0.05;ctx.strokeStyle="#fff";ctx.stroke();ctx.fillStyle=g;ctx.fill();
+  drawLines(ctx,b.lines,W/2,H/2,fitFont(ctx,b.lines,(x1-x0)-notch*1.8,(yB-yT)*0.62),b.fg);
+}
+function badgePill(ctx,W,H,b){
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,b.colors[0]);g.addColorStop(1,b.colors[1]||b.colors[0]);
+  const pad=H*0.14,x=pad,y=pad,w=W-2*pad,h=H-2*pad;
+  ctx.beginPath();roundRect(ctx,x,y,w,h,h/2);ctx.lineWidth=H*0.05;ctx.strokeStyle="#fff";ctx.stroke();ctx.fillStyle=g;ctx.fill();
+  drawLines(ctx,b.lines,W/2,H/2,fitFont(ctx,b.lines,w*0.84,h*0.6),b.fg);
+}
+function makeBadgeImage(b){
+  let W,H; if(b.shape==="ribbon"){W=720;H=320;}else if(b.shape==="pill"){W=640;H=250;}else{W=512;H=512;}
+  const c=document.createElement("canvas");c.width=W;c.height=H;const ctx=c.getContext("2d");ctx.imageSmoothingQuality="high";
+  if(b.shape==="burst")badgeBurst(ctx,W,b);else if(b.shape==="seal")badgeSeal(ctx,W,b);else if(b.shape==="ribbon")badgeRibbon(ctx,W,H,b);else badgePill(ctx,W,H,b);
+  return c;
+}
+/* recolorable symbol shapes + colour helpers */
+function lighten(hex,a){const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);const m=c=>Math.round(c+(255-c)*a);return"#"+[m(r),m(g),m(b)].map(v=>v.toString(16).padStart(2,"0")).join("");}
+function pickFg(hex){const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);return (0.299*r+0.587*g+0.114*b)/255>0.62?"#1a1a1a":"#ffffff";}
+function hexToHue(hex){let r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;if(d){if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;if(h<0)h+=360;}return h;}
+function emojiFilter(h){return `grayscale(1) sepia(1) saturate(6) hue-rotate(${Math.round(h-40)}deg)`;}
+const COLORS=["#EF4444","#F97316","#F59E0B","#FACC15","#84CC16","#22C55E","#10B981","#06B6D4","#3B82F6","#6366F1","#8B5CF6","#A855F7","#EC4899","#F43F5E","#111827","#FFFFFF"];
+const SHAPES=[
+ {sym:"heart",color:"#EF4444"},{sym:"star5",color:"#F59E0B"},{sym:"star6",color:"#8B5CF6"},{sym:"spark",color:"#F59E0B"},
+ {sym:"circle",color:"#10B981"},{sym:"ring",color:"#EC4899"},{sym:"square",color:"#3B82F6"},{sym:"rsquare",color:"#06B6D4"},
+ {sym:"triangle",color:"#F97316"},{sym:"diamond",color:"#A855F7"},{sym:"hexagon",color:"#14B8A6"},{sym:"arrowR",color:"#EF4444"},
+ {sym:"arrowU",color:"#22C55E"},{sym:"plus",color:"#EF4444"},{sym:"check",color:"#22C55E"},{sym:"bolt",color:"#FACC15"},{sym:"flower",color:"#EC4899"}
+];
+
+/* Meesho seller stickers */
+const MEESHO_BADGES=[
+  {t:"⭐ 4.5+ STARS",shape:"seal",colors:["#FFD700","#FFA500"],fg:"#333",lines:["4.5+","STARS"]},
+  {t:"🚚 FAST DELIVERY",shape:"ribbon",colors:["#34D399","#059669"],fg:"#fff",lines:["FAST DELIVERY"]},
+  {t:"💯 100% AUTHENTIC",shape:"seal",colors:["#3B82F6","#1D4ED8"],fg:"#fff",lines:["100%","AUTHENTIC"]},
+  {t:"✅ VERIFIED SELLER",shape:"seal",colors:["#10B981","#047857"],fg:"#fff",lines:["VERIFIED","SELLER"]},
+  {t:"🔥 TRENDING NOW",shape:"burst",colors:["#F97316","#EA580C"],fg:"#fff",lines:["TRENDING","NOW"]},
+  {t:"🏆 BESTSELLER",shape:"seal",colors:["#FACC15","#CA8A04"],fg:"#333",lines:["BEST","SELLER"]},
+  {t:"⚡ SAME DAY DELIVERY",shape:"ribbon",colors:["#F59E0B","#D97706"],fg:"#fff",lines:["SAME DAY DELIVERY"]},
+  {t:"💯 QUALITY ASSURED",shape:"seal",colors:["#06B6D4","#0891B2"],fg:"#fff",lines:["QUALITY","ASSURED"]},
+  {t:"👥 50K+ BUYERS",shape:"pill",colors:["#A855F7","#7C3AED"],fg:"#fff",lines:["50K+ BUYERS"]},
+  {t:"💝 GIFT READY",shape:"burst",colors:["#EC4899","#BE185D"],fg:"#fff",lines:["GIFT","READY"]},
+  {t:"📦 FREE SHIPPING",shape:"ribbon",colors:["#34D399","#15803D"],fg:"#fff",lines:["FREE SHIPPING"]},
+  {t:"🌟 PREMIUM",shape:"burst",colors:["#FBBF24","#D97706"],fg:"#333",lines:["PREMIUM"]},
+];
+
+
+// Extra ready sticker library: Hindi + marketplace + tailoring category
+BADGES.push(
+  {t:"धमाका ऑफर",shape:"burst",colors:["#ef4444","#b91c1c"],fg:"#fff",lines:["धमाका","ऑफर"]},
+  {t:"आज की डील",shape:"burst",colors:["#f97316","#dc2626"],fg:"#fff",lines:["आज की","डील"]},
+  {t:"बेस्ट प्राइस",shape:"seal",colors:["#22c55e","#15803d"],fg:"#fff",lines:["बेस्ट","प्राइस"]},
+  {t:"सुपर सेविंग",shape:"ribbon",colors:["#facc15","#d97706"],fg:"#312000",lines:["सुपर सेविंग"]},
+  {t:"नया स्टॉक",shape:"seal",colors:["#38bdf8","#1d4ed8"],fg:"#fff",lines:["नया","स्टॉक"]},
+  {t:"PACK OF 2",shape:"pill",colors:["#111827","#4b5563"],fg:"#fff",lines:["PACK OF 2"]},
+  {t:"PACK OF 3",shape:"pill",colors:["#111827","#4b5563"],fg:"#fff",lines:["PACK OF 3"]},
+  {t:"VALUE PACK",shape:"ribbon",colors:["#06b6d4","#0e7490"],fg:"#fff",lines:["VALUE PACK"]},
+  {t:"READY TO USE",shape:"ribbon",colors:["#8b5cf6","#6d28d9"],fg:"#fff",lines:["READY TO USE"]},
+  {t:"TAILORING KIT",shape:"seal",colors:["#ec4899","#be185d"],fg:"#fff",lines:["TAILORING","KIT"]},
+  {t:"SEWING KIT",shape:"seal",colors:["#14b8a6","#0f766e"],fg:"#fff",lines:["SEWING","KIT"]},
+  {t:"HEAVY QUALITY",shape:"ribbon",colors:["#f59e0b","#b45309"],fg:"#fff",lines:["HEAVY QUALITY"]},
+  {t:"MULTI COLOUR",shape:"pill",colors:["#a855f7","#ec4899"],fg:"#fff",lines:["MULTI COLOUR"]},
+  {t:"TOP QUALITY",shape:"seal",colors:["#fbbf24","#b45309"],fg:"#2b1700",lines:["TOP","QUALITY"]},
+  {t:"SHOP NOW",shape:"ribbon",colors:["#fb7185","#e11d48"],fg:"#fff",lines:["SHOP NOW"]},
+  {t:"LIMITED TIME",shape:"ribbon",colors:["#f43f5e","#9f1239"],fg:"#fff",lines:["LIMITED TIME"]}
+);
+MEESHO_BADGES.push(
+  {t:"MEESHO READY",shape:"ribbon",colors:["#f43397","#8b1b61"],fg:"#fff",lines:["MEESHO READY"]},
+  {t:"LOW RETURN PICK",shape:"seal",colors:["#34d399","#047857"],fg:"#fff",lines:["LOW RETURN","PICK"]},
+  {t:"CATALOG READY",shape:"ribbon",colors:["#6366f1","#4338ca"],fg:"#fff",lines:["CATALOG READY"]},
+  {t:"SELLER CHOICE",shape:"seal",colors:["#facc15","#ca8a04"],fg:"#3a2400",lines:["SELLER","CHOICE"]}
+);
+EMOJIS.push("🪡","🧷","🧺","📐","🔴","⚪","🟥","⬜","🏷️","🧵","✂️","🪢");
+
+const HINDI_BADGES = [
+  "धमाका ऑफर|burst|#ef4444|#991b1b|धमाका,ऑफर", "सस्ता सौदा|seal|#22c55e|#166534|सस्ता,सौदा",
+  "कम दाम|ribbon|#f59e0b|#b45309|कम दाम", "आज ही खरीदें|ribbon|#ec4899|#be185d|आज ही खरीदें",
+  "नई वैरायटी|seal|#38bdf8|#0369a1|नई,वैरायटी", "भरोसेमंद|seal|#10b981|#047857|भरोसेमंद",
+  "टॉप क्वालिटी|seal|#fbbf24|#b45309|टॉप,क्वालिटी", "सबसे अच्छा|burst|#a855f7|#7e22ce|सबसे,अच्छा",
+  "घर बैठे ऑर्डर|ribbon|#6366f1|#4338ca|घर बैठे ऑर्डर", "मजबूत पैकिंग|seal|#06b6d4|#0e7490|मजबूत,पैकिंग",
+  "फेस्टिव ऑफर|ribbon|#f97316|#c2410c|फेस्टिव ऑफर", "सेविंग डील|burst|#84cc16|#4d7c0f|सेविंग,डील"
+];
+const SEWING_BADGES = [
+  "SILAI KIT|seal|#14b8a6|#0f766e|SILAI,KIT", "THREAD COMBO|ribbon|#8b5cf6|#6d28d9|THREAD COMBO",
+  "22 REEL BOX|seal|#ec4899|#be185d|22 REEL,BOX", "TAILOR SPECIAL|ribbon|#f59e0b|#b45309|TAILOR SPECIAL",
+  "HOME STITCHING|pill|#3b82f6|#1d4ed8|HOME STITCHING", "MINI SEWING KIT|seal|#06b6d4|#0891b2|MINI SEWING,KIT",
+  "REPAIR KIT|seal|#ef4444|#b91c1c|REPAIR,KIT", "TRAVEL KIT|pill|#111827|#374151|TRAVEL KIT",
+  "SCISSOR INCLUDED|ribbon|#f97316|#ea580c|SCISSOR INCLUDED", "NEEDLE SET|pill|#10b981|#047857|NEEDLE SET",
+  "THREAD CUTTER|pill|#a855f7|#7c3aed|THREAD CUTTER", "MEASURING TAPE|ribbon|#facc15|#ca8a04|MEASURING TAPE"
+];
+const TRUST_BADGES = [
+  "QUALITY CHECKED|seal|#22c55e|#15803d|QUALITY,CHECKED", "VALUE FOR MONEY|ribbon|#fbbf24|#b45309|VALUE FOR MONEY",
+  "CUSTOMER CHOICE|seal|#f472b6|#be185d|CUSTOMER,CHOICE", "SAFE PACKING|seal|#06b6d4|#0891b2|SAFE,PACKING",
+  "NEW PACKING|ribbon|#8b5cf6|#6d28d9|NEW PACKING", "READY STOCK|pill|#10b981|#047857|READY STOCK",
+  "FAST DISPATCH|ribbon|#f97316|#ea580c|FAST DISPATCH", "SHOP WITH TRUST|ribbon|#3b82f6|#1d4ed8|SHOP WITH TRUST"
+];
+function parseBadgeLine(row){const [t,shape,c1,c2,lines]=row.split('|');return {t,shape,colors:[c1,c2],fg:pickFg(c2),lines:(lines||t).split(',')}}
+BADGES.push(...HINDI_BADGES.map(parseBadgeLine),...SEWING_BADGES.map(parseBadgeLine),...TRUST_BADGES.map(parseBadgeLine));
+
+
+function polyStar(ctx,cx,cy,o,inr,p,rot){for(let i=0;i<p*2;i++){const a=Math.PI*i/p+(rot||0),r=i%2?inr:o,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.closePath();}
+function regPoly(ctx,cx,cy,r,n,rot){for(let i=0;i<n;i++){const a=2*Math.PI*i/n+(rot||0),x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.closePath();}
+function heartPath(ctx,N){const x=N/2,y=N*0.30,s=N*0.34;ctx.moveTo(x,y+s*0.35);ctx.bezierCurveTo(x,y,x-s,y,x-s,y+s*0.35);ctx.bezierCurveTo(x-s,y+s*0.78,x-s*0.4,y+s*1.05,x,y+s*1.45);ctx.bezierCurveTo(x+s*0.4,y+s*1.05,x+s,y+s*0.78,x+s,y+s*0.35);ctx.bezierCurveTo(x+s,y,x,y,x,y+s*0.35);ctx.closePath();}
+function arrowR(ctx,N){const cx=N/2,cy=N/2,L=N*0.4,T=N*0.12,hd=N*0.2;ctx.moveTo(cx-L,cy-T);ctx.lineTo(cx+L-hd,cy-T);ctx.lineTo(cx+L-hd,cy-T*2);ctx.lineTo(cx+L,cy);ctx.lineTo(cx+L-hd,cy+T*2);ctx.lineTo(cx+L-hd,cy+T);ctx.lineTo(cx-L,cy+T);ctx.closePath();}
+function arrowU(ctx,N){const cx=N/2,cy=N/2,L=N*0.4,T=N*0.12,hd=N*0.2;ctx.moveTo(cx-T,cy+L);ctx.lineTo(cx-T,cy-L+hd);ctx.lineTo(cx-T*2,cy-L+hd);ctx.lineTo(cx,cy-L);ctx.lineTo(cx+T*2,cy-L+hd);ctx.lineTo(cx+T,cy-L+hd);ctx.lineTo(cx+T,cy+L);ctx.closePath();}
+function plusPath(ctx,N){const cx=N/2,cy=N/2,a=N*0.13,b=N*0.4;ctx.moveTo(cx-a,cy-b);ctx.lineTo(cx+a,cy-b);ctx.lineTo(cx+a,cy-a);ctx.lineTo(cx+b,cy-a);ctx.lineTo(cx+b,cy+a);ctx.lineTo(cx+a,cy+a);ctx.lineTo(cx+a,cy+b);ctx.lineTo(cx-a,cy+b);ctx.lineTo(cx-a,cy+a);ctx.lineTo(cx-b,cy+a);ctx.lineTo(cx-b,cy-a);ctx.lineTo(cx-a,cy-a);ctx.closePath();}
+function checkPath(ctx,N){ctx.moveTo(N*0.18,N*0.52);ctx.lineTo(N*0.30,N*0.40);ctx.lineTo(N*0.43,N*0.54);ctx.lineTo(N*0.72,N*0.25);ctx.lineTo(N*0.84,N*0.37);ctx.lineTo(N*0.43,N*0.78);ctx.closePath();}
+function boltPath(ctx,N){ctx.moveTo(N*0.58,N*0.10);ctx.lineTo(N*0.28,N*0.56);ctx.lineTo(N*0.46,N*0.56);ctx.lineTo(N*0.40,N*0.90);ctx.lineTo(N*0.74,N*0.40);ctx.lineTo(N*0.54,N*0.40);ctx.closePath();}
+function flowerPath(ctx,cx,cy,R){const pr=R*0.42;for(let i=0;i<6;i++){const a=Math.PI*i/3,px=cx+Math.cos(a)*R*0.52,py=cy+Math.sin(a)*R*0.52;ctx.moveTo(px+pr,py);ctx.arc(px,py,pr,0,Math.PI*2);}ctx.moveTo(cx+pr*0.8,cy);ctx.arc(cx,cy,pr*0.8,0,Math.PI*2);}
+function makeShapeImage(def){const N=512,c=document.createElement("canvas");c.width=N;c.height=N;const ctx=c.getContext("2d");ctx.lineJoin="round";ctx.lineCap="round";const cx=N/2,cy=N/2,R=N*0.4,col=def.color;const g=ctx.createLinearGradient(0,0,0,N);g.addColorStop(0,lighten(col,0.34));g.addColorStop(1,col);ctx.beginPath();
+ switch(def.sym){
+  case"heart":heartPath(ctx,N);break;
+  case"star5":polyStar(ctx,cx,cy,R,R*0.45,5,-Math.PI/2);break;
+  case"star6":polyStar(ctx,cx,cy,R,R*0.52,6,-Math.PI/2);break;
+  case"spark":polyStar(ctx,cx,cy,R,R*0.26,4,-Math.PI/2);break;
+  case"circle":ctx.arc(cx,cy,R,0,Math.PI*2);break;
+  case"ring":ctx.arc(cx,cy,R,0,Math.PI*2);ctx.arc(cx,cy,R*0.55,0,Math.PI*2,true);break;
+  case"square":ctx.rect(cx-R,cy-R,2*R,2*R);break;
+  case"rsquare":roundRect(ctx,cx-R,cy-R,2*R,2*R,R*0.3);break;
+  case"triangle":regPoly(ctx,cx,cy+R*0.08,R*1.08,3,-Math.PI/2);break;
+  case"diamond":regPoly(ctx,cx,cy,R*1.05,4,0);break;
+  case"hexagon":regPoly(ctx,cx,cy,R,6,Math.PI/6);break;
+  case"arrowR":arrowR(ctx,N);break;
+  case"arrowU":arrowU(ctx,N);break;
+  case"plus":plusPath(ctx,N);break;
+  case"check":checkPath(ctx,N);break;
+  case"bolt":boltPath(ctx,N);break;
+  case"flower":flowerPath(ctx,cx,cy,R);break;
+ }
+ ctx.lineWidth=N*0.035;ctx.strokeStyle="#fff";ctx.stroke();ctx.fillStyle=g;ctx.fill();return c;}
+function buildShapes(){SHAPES.forEach(s=>{const cv=makeShapeImage(s);s.canvas=cv;s.url=cv.toDataURL("image/png");s.ratio=1;});}
+let stickers=[], selId=null, sid=0, curTab="offer";
+
+function getBadgesForTab(){
+  if(curTab==="hindi") return HINDI_BADGES.map(parseBadgeLine);
+  if(curTab==="sewing") return SEWING_BADGES.map(parseBadgeLine);
+  if(curTab==="trust") return TRUST_BADGES.map(parseBadgeLine);
+  if(curTab==="meesho") return MEESHO_BADGES;
+  return BADGES;
+}
+function stickerMatchText(obj){return [obj.t,obj.shape,(obj.lines||[]).join(" ")].join(" ").toLowerCase();}
+function filtered(list){
+  const q=($('stickerSearch')?.value||'').trim().toLowerCase();
+  if(!q)return list;
+  return list.filter(x=>stickerMatchText(x).includes(q));
+}
+function buildPalette(){
+  const p=$("palette");p.innerHTML="";
+  const count=$("badgeCount"); if(count) count.textContent="";
+  if(curTab==="emoji"){
+    const q=($('stickerSearch')?.value||'').trim().toLowerCase();
+    const list=q?EMOJIS.filter(e=>e.includes(q)):EMOJIS;
+    if(count) count.textContent=`${list.length} emoji ready`;
+    list.forEach(e=>{const b=document.createElement("button");b.className="pal-emoji";b.textContent=e;b.onclick=()=>addSticker({type:"emoji",content:e});p.appendChild(b);});
+  }else if(curTab==="shape"){
+    const list=filtered(SHAPES.map(x=>({t:x.sym,shape:x.sym,raw:x}))).map(x=>x.raw);
+    if(count) count.textContent=`${list.length} shapes ready`;
+    list.forEach(sh=>{const b=document.createElement("button");b.className="pal-shape";b.title=sh.sym;b.innerHTML=`<img src="${sh.url||''}" alt="${sh.sym}">`;b.onclick=()=>addSticker({type:"shape",shape:sh});p.appendChild(b);});
+  }else if(curTab==="custom"){
+    if(count) count.textContent="Apna custom text, price, brand ya offer sticker banao";
+    p.innerHTML=`<div class="custom-grid">
+      <label>Sticker text</label>
+      <input id="customText" type="text" placeholder="e.g. CARTREAL OFFER / ₹149 ONLY / सिलाई किट" maxlength="32">
+      <div class="two">
+        <div><label>Shape</label><select id="customShape"><option value="pill">Pill</option><option value="ribbon">Ribbon</option><option value="seal">Seal</option><option value="burst">Burst</option></select></div>
+        <div><label>Colour</label><input id="customColor" type="color" value="#ef4444"></div>
+      </div>
+      <div class="three">
+        <button class="make" onclick="quickCustom('₹99 ONLY')">₹99</button>
+        <button class="make" onclick="quickCustom('PACK OF 2')">Pack</button>
+        <button class="make" onclick="quickCustom('SALE')">Sale</button>
+      </div>
+      <button class="make" onclick="addCustomBadge()">+ Custom sticker add karo</button>
+    </div>`;
+  }else{
+    const list=filtered(getBadgesForTab());
+    if(count) count.textContent=`${list.length} stickers ready`;
+    list.forEach(bd=>{ if(!bd.url){const cv=makeBadgeImage(bd);bd.canvas=cv;bd.url=cv.toDataURL("image/png");bd.ratio=cv.width/cv.height;} const b=document.createElement("button");b.className="pal-badge-img";b.title=bd.t;b.innerHTML=`<img src="${bd.url||''}" alt="${bd.t}">`;b.onclick=()=>addSticker({type:"badge",badge:bd});p.appendChild(b);});
+  }
+}
+function clearStickerSearch(){const x=$('stickerSearch'); if(x){x.value=''; buildPalette();}}
+function quickCustom(text){const i=$('customText'); if(i){i.value=text; addCustomBadge();}}
+function textToLines(text){
+  text=(text||"CUSTOM").trim();
+  if(text.includes('|'))return text.split('|').map(x=>x.trim()).filter(Boolean).slice(0,3);
+  const parts=text.split(/\s+/).filter(Boolean);
+  if(parts.length<=1)return [text];
+  if(text.length<=12)return [text];
+  const mid=Math.ceil(parts.length/2);
+  return [parts.slice(0,mid).join(' '),parts.slice(mid).join(' ')];
+}
+function addCustomBadge(){
+  const input=$("customText");
+  const text=((input&&input.value)||"CUSTOM").trim().toUpperCase();
+  const color=($("customColor")&&$("customColor").value)||input?.dataset.color||"#3B82F6";
+  const shape=($("customShape")&&$("customShape").value)||"pill";
+  const customBadge={t:text,shape,colors:[lighten(color,.22),color],fg:pickFg(color),lines:textToLines(text)};
+  const cv=makeBadgeImage(customBadge);customBadge.canvas=cv;customBadge.url=cv.toDataURL("image/png");customBadge.ratio=cv.width/cv.height;
+  addSticker({type:"badge",badge:customBadge});
+}
+if($("stickerSearch")) $("stickerSearch").addEventListener("input",buildPalette);
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");curTab=t.dataset.t;buildPalette();
+}));
+
+// ✅ FIX: Initialize ONLY AFTER fonts load to prevent double rendering
+function initializeAfterFonts(){
+  buildShapes();
+  BADGES.forEach(b=>{const cv=makeBadgeImage(b);b.canvas=cv;b.url=cv.toDataURL("image/png");b.ratio=cv.width/cv.height;});
+  MEESHO_BADGES.forEach(b=>{const cv=makeBadgeImage(b);b.canvas=cv;b.url=cv.toDataURL("image/png");b.ratio=cv.width/cv.height;});
+  buildColorSwatches();
+  buildPalette();
+}
+
+if(document.fonts&&document.fonts.ready){
+  document.fonts.ready.then(initializeAfterFonts);
+}else{
+  // Fallback: if fonts API not available, init after a delay
+  setTimeout(initializeAfterFonts, 100);
+}
+
+function regenSticker(s){const cv=s.type==="badge"?makeBadgeImage(s.def):makeShapeImage(s.def);s.canvas=cv;s.url=cv.toDataURL("image/png");s.ratio=cv.width/cv.height;}
+function addSticker(def){
+  if(!srcImg){alert("Pehle image upload karo");return;}
+  const s={id:"s"+(sid++),x:0.5,y:0.5,rot:0,type:def.type,opacity:1,shadow:true};
+  if(def.type==="emoji"){s.content=def.content;s.size=0.13;s.tint=null;}
+  else if(def.type==="badge"){s.def={t:def.badge.t,shape:def.badge.shape,colors:[...def.badge.colors],fg:def.badge.fg,lines:[...def.badge.lines]};s.size=0.24;regenSticker(s);}
+  else{s.def={sym:def.shape.sym,color:def.shape.color};s.size=0.18;regenSticker(s);}
+  stickers.push(s);renderStickers();select(s.id);
+}
+function applyColor(color){
+  const s=stickers.find(x=>x.id===selId);if(!s)return;
+  if(s.type==="emoji"){s.tint=color==="__none"?null:hexToHue(color);}
+  else{if(color==="__none")return;s.def.color=color;if(s.type==="badge"){s.def.colors=[lighten(color,0.34),color];s.def.fg=pickFg(color);}regenSticker(s);}
+  renderStickers();select(s.id);
+}
+function buildColorSwatches(){
+  const box=$("stkColors");if(!box)return;box.innerHTML="";
+  const o=document.createElement("button");o.className="sw orig";o.title="original";o.textContent="↺";o.onclick=()=>applyColor("__none");box.appendChild(o);
+  COLORS.forEach(c=>{const b=document.createElement("button");b.className="sw";b.style.background=c;b.title=c;b.onclick=()=>applyColor(c);box.appendChild(b);});
+}
+function renderStickers(){
+  const layer=$("layer");layer.innerHTML="";
+  const W=$("stage").clientWidth||320;
+  stickers.forEach(s=>{
+    const el=document.createElement("div");el.className="stk"+(s.id===selId?" sel":"");el.dataset.id=s.id;
+    el.style.left=(s.x*100)+"%";el.style.top=(s.y*100)+"%";
+    el.style.transform=`translate(-50%,-50%) rotate(${s.rot}deg)`;
+    el.style.opacity=(s.opacity==null?1:s.opacity);
+    const fs=s.size*W;
+    if(s.type==="emoji")el.innerHTML=`<span class="stk-emoji" style="font-size:${fs}px;${s.tint!=null?`filter:${emojiFilter(s.tint)};`:''}${s.shadow?`text-shadow:0 3px 8px rgba(0,0,0,.35);`:''}">${s.content}</span>`;
+    else{const bw=s.size*W,bh=bw/(s.ratio||1);el.innerHTML=`<img src="${s.url}" draggable="false" style="width:${bw}px;height:${bh}px;display:block;${s.shadow?`filter:drop-shadow(0 5px 8px rgba(0,0,0,.35));`:''}">`;}
+    addDrag(el,s);layer.appendChild(el);
+  });
+}
+function addDrag(el,s){
+  el.addEventListener("pointerdown",e=>{
+    e.preventDefault();e.stopPropagation();select(s.id);el.setPointerCapture(e.pointerId);
+    const rect=$("stage").getBoundingClientRect();
+    const move=ev=>{s.x=Math.min(1,Math.max(0,(ev.clientX-rect.left)/rect.width));s.y=Math.min(1,Math.max(0,(ev.clientY-rect.top)/rect.height));el.style.left=(s.x*100)+"%";el.style.top=(s.y*100)+"%";};
+    const up=()=>{el.removeEventListener("pointermove",move);el.removeEventListener("pointerup",up);};
+    el.addEventListener("pointermove",move);el.addEventListener("pointerup",up);
+  });
+}
+function select(id){
+  selId=id;const s=stickers.find(x=>x.id===id);
+  document.querySelectorAll(".stk").forEach(e=>e.classList.toggle("sel",e.dataset.id===id));
+  if(!s){$("selctrl").style.display="none";return;}
+  $("selctrl").style.display="block";$("stkSize").value=Math.round(s.size*100);$("stkRot").value=s.rot;$("stkOpacity").value=Math.round((s.opacity==null?1:s.opacity)*100);
+  const te=$("stkTextEdit"), se=$("stkShapeEdit");
+  if(te){te.value=s.type==="badge"?(s.def.t||""):s.type==="emoji"?s.content:"";te.disabled=s.type==="shape";}
+  if(se){se.value=s.type==="badge"?(s.def.shape||"pill"):"pill";se.disabled=s.type!=="badge";}
+}
+$("stkTextEdit").addEventListener("input",e=>{const s=stickers.find(x=>x.id===selId);if(!s)return;if(s.type==="badge"){s.def.t=e.target.value.toUpperCase();s.def.lines=textToLines(s.def.t);regenSticker(s);}else if(s.type==="emoji"){s.content=e.target.value.slice(0,4)||s.content;}renderStickers();select(selId);});
+$("stkShapeEdit").addEventListener("change",e=>{const s=stickers.find(x=>x.id===selId);if(!s||s.type!=="badge")return;s.def.shape=e.target.value;regenSticker(s);renderStickers();select(selId);});
+$("stkSize").addEventListener("input",e=>{const s=stickers.find(x=>x.id===selId);if(!s)return;s.size=parseFloat(e.target.value)/100;renderStickers();select(selId);});
+$("stkRot").addEventListener("input",e=>{const s=stickers.find(x=>x.id===selId);if(!s)return;s.rot=parseFloat(e.target.value);renderStickers();select(selId);});
+$("stkOpacity").addEventListener("input",e=>{const s=stickers.find(x=>x.id===selId);if(!s)return;s.opacity=parseFloat(e.target.value)/100;renderStickers();select(selId);});
+function duplicateSelected(){const s=stickers.find(x=>x.id===selId);if(!s)return;const copy=JSON.parse(JSON.stringify(s));copy.id="s"+(sid++);copy.x=Math.min(.96,s.x+.06);copy.y=Math.min(.96,s.y+.06);if(copy.type!=="emoji")regenSticker(copy);stickers.push(copy);renderStickers();select(copy.id);}
+function moveSticker(where){const i=stickers.findIndex(x=>x.id===selId);if(i<0)return;const [s]=stickers.splice(i,1);where==="front"?stickers.push(s):stickers.unshift(s);renderStickers();select(s.id);}
+$("stkDup").addEventListener("click",duplicateSelected);
+$("stkFront").addEventListener("click",()=>moveSticker("front"));
+$("stkBack").addEventListener("click",()=>moveSticker("back"));
+$("stkShadow").addEventListener("click",()=>{const s=stickers.find(x=>x.id===selId);if(!s)return;s.shadow=!s.shadow;renderStickers();select(selId);});
+$("stkDel").addEventListener("click",()=>{stickers=stickers.filter(x=>x.id!==selId);selId=null;$("selctrl").style.display="none";renderStickers();});
+$("stage").addEventListener("pointerdown",e=>{const t=e.target.id;if(t==="stage"||t==="stageBg"||t==="layer"||t==="ph"){selId=null;$("selctrl").style.display="none";document.querySelectorAll(".stk").forEach(el=>el.classList.remove("sel"));}});
+window.addEventListener("resize",()=>{if(stickers.length){renderStickers();select(selId);}});
+
+/* bake frame + stickers into final 1080 image */
+function roundRect(ctx,x,y,w,h,r){r=Math.min(r,h/2,w/2);ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function drawBadge(ctx,badge,fs){
+  const txt=badge.t.toUpperCase();
+  ctx.font=`800 ${fs}px "Bricolage Grotesque","Inter",sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";
+  const tw=ctx.measureText(txt).width, padH=fs*0.7, padV=fs*0.45, w=tw+2*padH, h=fs+2*padV;
+  ctx.beginPath();roundRect(ctx,-w/2,-h/2,w,h,h/2);ctx.fillStyle=badge.bg;ctx.fill();
+  ctx.fillStyle=badge.fg;ctx.fillText(txt,0,fs*0.04);
+}
+function bakeFinal(){
+  const frameCanvas=buildFrameCanvas(colours,parseFloat(thick.value),dir,style,frameRot);
+  
+  // Ensure final canvas is always S×S
+  const finalCanvas=document.createElement("canvas");
+  finalCanvas.width=S;finalCanvas.height=S;
+  const ctx=finalCanvas.getContext("2d");
+  
+  // Draw frame (may be larger due to rotation, so crop center)
+  const offset=(frameCanvas.width-S)/2;
+  ctx.drawImage(frameCanvas,offset,offset,S,S,0,0,S,S);
+  
+  // Draw stickers on final canvas
+  stickers.forEach(s=>{
+    ctx.save();ctx.globalAlpha=(s.opacity==null?1:s.opacity);ctx.translate(s.x*S,s.y*S);ctx.rotate(s.rot*Math.PI/180);
+    if(s.shadow){ctx.shadowColor="rgba(0,0,0,.32)";ctx.shadowBlur=18;ctx.shadowOffsetY=7;}
+    if(s.type==="emoji"){
+      const fs=s.size*S;
+      ctx.font=`${fs}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+      ctx.textAlign="center";ctx.textBaseline="middle";
+      ctx.filter=s.tint!=null?emojiFilter(s.tint):"none";
+      ctx.fillText(s.content,0,0);
+      ctx.filter="none";
+    }else{
+      const bw=s.size*S,bh=bw/(s.ratio||1);
+      ctx.drawImage(s.canvas,-bw/2,-bh/2,bw,bh);
+    }
+    ctx.restore();
+  });
+  
+  return finalCanvas.toDataURL("image/jpeg",Q);
+}
+
+
+function resetStickers(){stickers=[];selId=null;$("selctrl").style.display="none";renderStickers();}
+function addStickerPack(kind){
+  if(!srcImg){alert("Pehle image upload karo");return;}
+  const findBadge=t=>[...BADGES,...MEESHO_BADGES].find(b=>b.t===t)||BADGES[0];
+  const packs={
+    offer:[{type:"badge",badge:findBadge("MEGA SALE"),x:.20,y:.18,size:.22,rot:-12},{type:"badge",badge:findBadge("₹99 ONLY"),x:.78,y:.20,size:.20,rot:10},{type:"emoji",content:"🔥",x:.86,y:.78,size:.12,rot:0}],
+    trust:[{type:"badge",badge:findBadge("TOP QUALITY"),x:.22,y:.18,size:.21,rot:-8},{type:"badge",badge:findBadge("100% ORIGINAL"),x:.78,y:.18,size:.20,rot:8},{type:"badge",badge:findBadge("FREE DELIVERY"),x:.50,y:.86,size:.23,rot:0}],
+    sewing:[{type:"badge",badge:findBadge("SEWING KIT"),x:.22,y:.18,size:.20,rot:-8},{type:"emoji",content:"🧵",x:.80,y:.18,size:.13,rot:0},{type:"emoji",content:"✂️",x:.18,y:.82,size:.13,rot:-12},{type:"badge",badge:findBadge("READY TO USE"),x:.58,y:.86,size:.22,rot:0}],
+    premium:[{type:"badge",badge:findBadge("PREMIUM"),x:.20,y:.18,size:.20,rot:-10},{type:"badge",badge:findBadge("QUALITY CHECKED"),x:.78,y:.18,size:.20,rot:9},{type:"badge",badge:findBadge("VALUE FOR MONEY"),x:.50,y:.86,size:.22,rot:0},{type:"emoji",content:"👑",x:.50,y:.13,size:.11,rot:0}],
+    corner:[{type:"badge",badge:findBadge("SALE"),x:.15,y:.13,size:.16,rot:-16},{type:"badge",badge:findBadge("FAST DISPATCH"),x:.83,y:.13,size:.18,rot:12},{type:"badge",badge:findBadge("SHOP NOW"),x:.84,y:.86,size:.18,rot:-8},{type:"emoji",content:"🏷️",x:.13,y:.85,size:.10,rot:0}]
+  };
+  (packs[kind]||packs.offer).forEach(item=>{
+    const before=sid;addSticker(item);const s=stickers.find(x=>x.id==="s"+before);
+    if(s){s.x=item.x;s.y=item.y;s.size=item.size;s.rot=item.rot||0;}
+  });
+  renderStickers();
+}
+
+function serialStickers(){return stickers.map(s=>({id:s.id,x:s.x,y:s.y,rot:s.rot,type:s.type,opacity:s.opacity,shadow:s.shadow,content:s.content,size:s.size,tint:s.tint,def:s.def}));}
+function restoreStickers(list){stickers=(list||[]).map((s,i)=>{const o={...s,id:s.id||("s"+(sid++))}; if(o.type!=="emoji"&&o.def)regenSticker(o); return o;}); sid=stickers.length+1; selId=null; renderStickers(); $("selctrl").style.display="none";}
+function projectData(){return {version:"StickerPro-2.0",savedAt:new Date().toISOString(),colours,thick:$("thick")?.value,dir,style,frameRot,fit:document.querySelector('#fit .on')?.dataset.f,stickers:serialStickers()};}
+function saveProject(){localStorage.setItem("shipmentStickerProProject",JSON.stringify(projectData()));alert("Project browser mein save ho gaya");}
+function loadProject(){const raw=localStorage.getItem("shipmentStickerProProject");if(!raw){alert("Saved project nahi mila");return;}try{const d=JSON.parse(raw); if(d.colours){colours=[...d.colours];renderChips();updatePreview();} if(d.thick)$("thick").value=d.thick; restoreStickers(d.stickers||[]);}catch(e){alert("Project load nahi hua");console.error(e);}}
+function exportProject(){const blob=new Blob([JSON.stringify(projectData(),null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="sticker-pro-project.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+$("projectImport").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.colours){colours=[...d.colours];renderChips();updatePreview();}if(d.thick)$("thick").value=d.thick;restoreStickers(d.stickers||[]);alert("Project import ho gaya");}catch(err){alert("JSON file sahi nahi hai");console.error(err);}};r.readAsText(f);});
+
+function downloadCurrentPreview(){
+  if(!srcImg){alert("Pehle photo upload karo");return;}
+  if(!colours.length){alert("Pehle colour add karo");return;}
+  const a=document.createElement("a");a.href=bakeFinal();a.download="meesho-preview-ready.jpg";document.body.appendChild(a);a.click();a.remove();
+}
+
+$("add").addEventListener("click",()=>{
+  if(!srcImg){alert("Pehle photo upload karo!");return;}
+  if(!colours.length){alert("Pehle colours add karo!");return;}
+  try{
+    const frameImg=bakeFinal();
+    addCard(`Frame ${made.length+1}`,[...colours],frameImg);
+    $("out").scrollIntoView({behavior:"smooth",block:"nearest"});
+  }catch(e){
+    console.error("Frame add error:",e);
+    alert("Kuch problem hai - photo aur colours check karo");
+  }
+});
+
+/* ---- download all ---- */
+$("dall").addEventListener("click",()=>{made.forEach((m,i)=>setTimeout(()=>{
+  const a=document.createElement("a");a.href=m.url;a.download=`meesho-${m.id}.jpg`;document.body.appendChild(a);a.click();a.remove();},i*350));});
+
+/* ---- find lowest ---- */
+$("calc").addEventListener("click",()=>{
+  const rows=[...document.querySelectorAll("[data-ship]")].map(inp=>({id:inp.dataset.ship,val:parseFloat(inp.value)})).filter(r=>!isNaN(r.val));
+  document.querySelectorAll(".vcard").forEach(c=>c.classList.remove("best"));
+  document.querySelectorAll(".besttag").forEach(t=>t.style.display="none");
+  const w=$("winner");
+  if(rows.length<2){w.style.display="block";w.innerHTML="Kam se kam 2 frame ka ₹ daalo.";return;}
+  const min=Math.min(...rows.map(r=>r.val)),max=Math.max(...rows.map(r=>r.val));
+  const best=rows.find(r=>r.val===min),card=document.querySelector(`.vcard[data-v="${best.id}"]`);
+  const name=made.find(m=>m.id===best.id)?.n||best.id;
+  if(card){card.classList.add("best");card.querySelector(".besttag").style.display="inline-block";card.scrollIntoView({behavior:"smooth",block:"center"});}
+  w.style.display="block";
+  w.innerHTML=`Sabse sasta: <b>${name}</b> par <b>₹${min}</b>. `+
+    (max>min?`Sabse mehnge se <b>₹${max-min}</b>/order bachat — 100 order ≈ <b>₹${(max-min)*100}</b>. 🎯`:`Saare same ₹${min} — image lever nahi, weight/box ghatao.`);
+});
+
+/* ---- Weight + Box optimizer ---- */
+const rupee=v=>"₹"+Math.round(v).toLocaleString("en-IN");
+const gfmt=g=>g>=1000?(g/1000).toFixed(g%1000?2:0)+" kg":Math.round(g)+" g";
+let WSLABS=[{cap:500,label:"≤500g",rate:45},{cap:1000,label:"≤1kg",rate:65},{cap:2000,label:"≤2kg",rate:95},{cap:5000,label:"≤5kg",rate:160}];
+let wZone=1;
+function wkRateFor(w){for(const s of WSLABS)if(w<=s.cap)return s.rate;return WSLABS[3].rate+Math.ceil((w-5000)/1000)*30;}
+function wkSlabIdx(w){for(let i=0;i<WSLABS.length;i++)if(w<=WSLABS[i].cap)return i;return WSLABS.length;}
+function wkCalc(){
+  const dead=+$("wkDead").value||0,L=+$("wkL").value||0,B=+$("wkB").value||0,H=+$("wkH").value||0;
+  const vol=L*B*H/5, cw=Math.max(dead,vol), binding=vol>dead?"box":"weight";
+  const charge=wkRateFor(cw)*wZone, gi=wkSlabIdx(cw);
+  let gauge="";
+  WSLABS.forEach((s,i)=>{gauge+=`<div class="wk-slab${i===gi?' active':''}"><div class="r">${s.label}</div><div class="p">${rupee(s.rate*wZone)}</div></div>`;});
+  if(gi===WSLABS.length)gauge+=`<div class="wk-slab active"><div class="r">5kg+</div><div class="p">${rupee(charge)}</div></div>`;
+  let tip;
+  if(gi===0){tip=`<div class="wk-tip flat"><div>🎉</div><div><p class="tt">Lowest slab</p><p class="td">≤500g — isse sasta nahi.</p></div></div>`;}
+  else{
+    const lower=WSLABS[gi-1].cap, lowerRate=WSLABS[gi-1].rate*wZone, saving=charge-lowerRate;
+    const deadOver=Math.max(0,dead-lower), volOver=Math.max(0,vol-lower);
+    let parts=[];
+    if(volOver>0){const tgt=lower*5,cur=L*B*H,dims=[["L",L],["B",B],["H",H]].sort((a,b)=>b[1]-a[1]);const[bn,bv]=dims[0],op=cur/bv||1,nb=tgt/op;parts.push(`box chhota — <b>${bn}=${bv}cm</b> ko ~<b>${Math.max(1,Math.floor(nb))}cm</b>`);}
+    if(deadOver>0)parts.push(`<b>${Math.ceil(deadOver)}g</b> weight ghatao`);
+    tip=saving>0
+      ?`<div class="wk-tip"><div>🎯</div><div><p class="tt">${gfmt(cw-lower)} ghatao → bachao <span class="amt">${rupee(saving)}/order</span></p><p class="td">${parts.join("; ")}.</p></div></div>`
+      :`<div class="wk-tip flat"><div>ℹ️</div><div><p class="tt">Lower slab rate same</p><p class="td">Rates edit karke dekho.</p></div></div>`;
+  }
+  $("wkRes").innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div><div class="wk-big">${gfmt(cw)}</div><div style="font-size:11px;color:var(--txt-dim);margin-top:2px">chargeable weight</div></div>
+      <div style="text-align:right"><div class="wk-big" style="color:var(--violet-br)">${rupee(charge)}</div><div style="font-size:11px;color:var(--txt-dim);margin-top:2px">est. shipping</div></div>
+    </div>
+    <p style="font-size:12px;color:var(--txt-dim);margin:9px 0 0">Dead <b style="color:var(--txt);font-family:'Space Mono'">${gfmt(dead)}</b> vs volumetric <b style="color:var(--txt);font-family:'Space Mono'">${gfmt(vol)}</b> — ${binding==='box'?'<b style="color:var(--txt)">box size</b> bhaari':'<b style="color:var(--txt)">actual weight</b> bhaari'}.</p>
+    <div class="wk-gauge">${gauge}</div>${tip}`;
+}
+["wkDead","wkL","wkB","wkH"].forEach(id=>$(id).addEventListener("input",wkCalc));
+$("wkZone").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{$("wkZone").querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");wZone=parseFloat(b.dataset.z);wkCalc();}));
+function wkBuildRates(){const box=$("wkRates");box.innerHTML="";WSLABS.forEach((s,i)=>{const r=document.createElement("div");r.style.cssText="display:grid;grid-template-columns:1fr 90px;gap:8px;align-items:center;margin-top:8px";r.innerHTML=`<span style="font-family:'Space Mono';font-size:12.5px;color:var(--txt-dim)">${s.label}</span><input type="number" value="${s.rate}" data-i="${i}" style="background:var(--bg2);border:1px solid var(--line2);border-radius:8px;color:var(--txt);font-family:'Space Mono';font-size:13px;padding:6px 8px">`;box.appendChild(r);});box.querySelectorAll("input").forEach(inp=>inp.addEventListener("input",e=>{WSLABS[+e.target.dataset.i].rate=parseFloat(e.target.value)||0;wkCalc();}));}
+wkBuildRates();wkCalc();
+</script>
+</body>
+</html>
